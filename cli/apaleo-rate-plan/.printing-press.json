@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-11T08:11:35.91023Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "apaleo-rateplan",
+  "display_name": "Apaleo Rate Plan",
+  "cli_name": "apaleo-rateplan-pp-cli",
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/printing-press/.runstate/apaleo-clis-a036a93a/runs/20260511-095620-rateplan/rateplan-v3.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:9d303ac080f816e683d3fb935929dc64169e685b1f9c245f497a5c90827bc7cc",
+  "run_id": "20260511-095620-rateplan",
+  "mcp_binary": "apaleo-rate-plan-pp-mcp",
+  "mcp_tool_count": 45,
+  "mcp_ready": "full",
+  "api_version": "v1",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "APALEO_RATE_PLAN_OAUTH2"
+  ],
+  "novel_features": [
+    {
+      "name": "Portfolio rate grid",
+      "command": "rate-grid",
+      "description": "Cross rate-plan × date matrix of current rates over a window — one local join replaces N API round-trips."
+    },
+    {
+      "name": "Policy coverage audit",
+      "command": "policy-coverage",
+      "description": "Which cancellation/no-show policies are used by which rate plans — surfaces orphaned policies and uncovered rate plans."
+    },
+    {
+      "name": "Promo + corporate code audit",
+      "command": "code-audit",
+      "description": "All promo and corporate codes ranked by status, expiry, and usage to surface dead and expiring codes."
+    },
+    {
+      "name": "Local rate-plan search",
+      "command": "rate-plan-search",
+      "description": "Offline FTS5 across rate plan name, code, description; faster than API textSearch for repeat queries."
+    },
+    {
+      "name": "Allowed-action query",
+      "command": "actionable",
+      "description": "Filter rate plans by which actions[] are currently allowed (Archive); with --id show the matrix for one plan."
+    },
+    {
+      "name": "Rate anomaly detector",
+      "command": "rate-anomaly",
+      "description": "Detects rate plans whose current rates differ from a local baseline by more than the threshold percent."
+    },
+    {
+      "name": "Company rollup",
+      "command": "company-rollup",
+      "description": "Companies joined with their rate plans and corporate codes; one row per company for sales review."
+    },
+    {
+      "name": "Service coverage",
+      "command": "service-coverage",
+      "description": "Which services (extras, add-ons) are referenced from which rate plans, with linked prices."
+    }
+  ]
+}

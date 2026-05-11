@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "apaleo-rate-plan-pp-mcp",
+  "display_name": "Apaleo Rate Plan",
+  "version": "4.2.2",
+  "description": "Apaleo Rate Plan API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/apaleo-rate-plan-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/apaleo-rate-plan-pp-mcp",
+      "args": [],
+      "env": {
+        "APALEO_RATE_PLAN_OAUTH2": "${user_config.apaleo_rate_plan_oauth2}"
+      }
+    }
+  },
+  "user_config": {
+    "apaleo_rate_plan_oauth2": {
+      "type": "string",
+      "title": "APALEO_RATE_PLAN_OAUTH2",
+      "description": "Sets APALEO_RATE_PLAN_OAUTH2 for the Apaleo Rate Plan MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

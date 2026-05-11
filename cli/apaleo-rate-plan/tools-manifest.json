@@ -1,0 +1,1655 @@
+{
+  "api_name": "apaleo-rate-plan",
+  "base_url": "https://api.example.com",
+  "description": "Manage the rate plans and rates to rent out your inventory and extra services.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "APALEO_RATE_PLAN_OAUTH2"
+    ],
+    "env_var_specs": [
+      {
+        "name": "APALEO_RATE_PLAN_OAUTH2",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "rateplan_cancellation-policies-by-id-delete",
+      "description": "Use this call to delete a cancellation policy.\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/cancellation-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the cancellation policy.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_cancellation-policies-by-id-get",
+      "description": "Get a specific cancellation policy.\u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Required: id. Optional: languages. Returns the CancellationPolicyModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/cancellation-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the cancellation policy.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_cancellation-policies-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace name and description - Replace the period from reference - Replace the reference - Replace the fee details: fixed and percent values\u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/cancellation-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the cancellation policy to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_cancellation-policies-get",
+      "description": "Get the list of cancellation policies.\u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Optional: propertyId, pageNumber (default: 1), pageSize (default: 500). Returns the CancellationPolicyListModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/cancellation-policies",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter cancellation policies by the specified property"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_cancellation-policies-post",
+      "description": "Create a cancellation policy.\u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: code, description, fee, name, propertyId, reference. Optional: periodFromReference. Returns the new CancellationPolicyCreatedModel.",
+      "method": "POST",
+      "path": "/rateplan/v1/cancellation-policies",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the cancellation policy, used to assemble its id",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the cancellation policy",
+          "required": true
+        },
+        {
+          "name": "fee",
+          "type": "object",
+          "location": "body",
+          "description": "Fee",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the cancellation policy",
+          "required": true
+        },
+        {
+          "name": "periodFromReference",
+          "type": "object",
+          "location": "body",
+          "description": "Period from reference"
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property where the cancellation policy will be created",
+          "required": true
+        },
+        {
+          "name": "reference",
+          "type": "string",
+          "location": "body",
+          "description": "The due date for the cancellation policy will be calculated based on this reference point",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_companies-by-id-delete",
+      "description": "Deletes a company. Warning: This operation also removes company from all rate plans if not yet used. The deleted company won't be available in the company VAT report anymore.\u003cbr\u003eYou must have this scope: 'companies.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/companies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The ID of the company to delete",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_companies-by-id-get",
+      "description": "Get a company by ID.\u003cbr\u003eYou must have at least one of these scopes: 'companies.read, companies.manage'. Required: id. Returns the CompanyModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/companies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The ID of the company.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_companies-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace name, invoicingEmail, phone, taxId, additionalTaxId, additionalTaxId2, invoiceNetworkIdentity, address, canCheckOutOnAr - Add, replace and remove rate plans\u003cbr\u003eYou must have this scope: 'companies.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/companies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The ID of the company to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_companies-get",
+      "description": "Get the list of companies. \u003cbr\u003eYou must have at least one of these scopes: 'companies.read, companies.manage'. Optional: propertyId, ratePlanIds, corporateCodes (plus 3 more). Returns the CompanyListModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/companies",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by the specified property"
+        },
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return companies with any of the specified rate plans"
+        },
+        {
+          "name": "corporateCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return companies that have any of the requested corporate codes."
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all companies for the provided free text. Currently it only looks up if the company name contains one of the provided values"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_companies-post",
+      "description": "Use this call to create a new company.\u003cbr\u003eYou must have at least one of these scopes: 'companies.create, companies.manage'. Required: address, canCheckOutOnAr, code, name, propertyId. Optional: additionalTaxId, additionalTaxId2, invoiceNetworkIdentity (plus 4 more). Returns the new CompanyCreatedModel.",
+      "method": "POST",
+      "path": "/rateplan/v1/companies",
+      "params": [
+        {
+          "name": "additionalTaxId",
+          "type": "string",
+          "location": "body",
+          "description": "The additional tax ID of the company (e.g. SIRET in France, Codice Destinatario in Italy, SST in Malaysia)"
+        },
+        {
+          "name": "additionalTaxId2",
+          "type": "string",
+          "location": "body",
+          "description": "The additional tax ID of the company (e.g. Codice Fiscale in Italy, BRN in Malaysia)"
+        },
+        {
+          "name": "address",
+          "type": "object",
+          "location": "body",
+          "description": "Address",
+          "required": true
+        },
+        {
+          "name": "canCheckOutOnAr",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether or not the company is allowed to check out on AR / invoice",
+          "required": true
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the company",
+          "required": true
+        },
+        {
+          "name": "invoiceNetworkIdentity",
+          "type": "object",
+          "location": "body",
+          "description": "Invoice network identity"
+        },
+        {
+          "name": "invoicingEmail",
+          "type": "string",
+          "location": "body",
+          "description": "The email address for invoicing purposes"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "The name of the company",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "location": "body",
+          "description": "The company's phone"
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The ID of the property",
+          "required": true
+        },
+        {
+          "name": "ratePlans",
+          "type": "array",
+          "location": "body",
+          "description": "Rate plans that can be booked by this company"
+        },
+        {
+          "name": "taxId",
+          "type": "string",
+          "location": "body",
+          "description": "The tax ID of the company"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_corporate-codes-codes-get",
+      "description": "Returns all existing corporate codes that match given criteria.\u003cbr\u003eYou must have this scope: 'rateplans.read-corporate'. Optional: propertyId, pageNumber (default: 1), pageSize (default: 500).",
+      "method": "GET",
+      "path": "/rateplan/v1/corporate-codes/codes",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return codes for a specific property"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_no-show-policies-by-id-delete",
+      "description": "Use this call to delete a no-show policy.\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/no-show-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the no-show policy.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_no-show-policies-by-id-get",
+      "description": "Get a specific no-show policy.\u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Required: id. Optional: languages. Returns the NoShowPolicyModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/no-show-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the no-show policy.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_no-show-policies-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace name and description - Replace the fee details: fixed and percent values\u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/no-show-policies/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the no-show policy to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_no-show-policies-get",
+      "description": "Get the list of no-show policies.\u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Optional: propertyId, pageNumber (default: 1), pageSize (default: 500). Returns the NoShowPolicyListModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/no-show-policies",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter no-show policies by the specified property"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_no-show-policies-post",
+      "description": "Create a no-show policy.\u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: code, description, fee, name, propertyId. Returns the new NoShowPolicyCreatedModel.",
+      "method": "POST",
+      "path": "/rateplan/v1/no-show-policies",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the no-show policy, used to assemble its id",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the no-show policy",
+          "required": true
+        },
+        {
+          "name": "fee",
+          "type": "object",
+          "location": "body",
+          "description": "Fee",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the no-show policy",
+          "required": true
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property where the no-show policy will be created",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_promo-codes-codes-get",
+      "description": "Returns all existing promo codes that match given criteria.\u003cbr\u003eYou must have this scope: 'rateplans.read-corporate'. Optional: propertyId, pageNumber (default: 1), pageSize (default: 500).",
+      "method": "GET",
+      "path": "/rateplan/v1/promo-codes/codes",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return codes for a specific property"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plan-actions-by-id-archive-put",
+      "description": "Archive the specific rate plan. This action makes rate plan unavailable for all operations and cannot be undone.\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/rateplan/v1/rate-plan-actions/{id}/archive",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the rate plan that should be archived.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-delete",
+      "description": "Use this call to delete a rate plan.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.delete, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/rate-plans/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-get",
+      "description": "Get a rate plan by id. To be able to read a corporate rate plan a client must additionaly have 'rateplans.read-corporate' scope assigned.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.read, setup.read, setup.manage'. Required: id. Optional: languages, expand. Returns the RatePlanModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/rate-plans/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, cancellationPolicy. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-head",
+      "description": "Check if a rate plan exists by id. To be able to check if a corporate rate plan exists a client must additionaly have 'rateplans.read-corporate' scope assigned.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.read, setup.read, setup.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/rateplan/v1/rate-plans/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-put",
+      "description": "Use this call to modify a rate plan.\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: id, cancellationPolicyId, channelCodes, description, minGuaranteeType, name. Optional: accountingConfigs, ageCategories, bookingPeriods (plus 10 more).",
+      "method": "PUT",
+      "path": "/rateplan/v1/rate-plans/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "accountingConfigs",
+          "type": "array",
+          "location": "body",
+          "description": "The collection of accounting configs with validity periods."
+        },
+        {
+          "name": "ageCategories",
+          "type": "array",
+          "location": "body",
+          "description": "Additional charges per age category."
+        },
+        {
+          "name": "bookingPeriods",
+          "type": "array",
+          "location": "body",
+          "description": "Time periods when the rate plan is bookable"
+        },
+        {
+          "name": "cancellationPolicyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the cancellation policy valid for this rate plan",
+          "required": true
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "body",
+          "description": "The channel codes the rate plan is sold through",
+          "required": true
+        },
+        {
+          "name": "companies",
+          "type": "array",
+          "location": "body",
+          "description": "Companies that can use this rate plan"
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the rate plan",
+          "required": true
+        },
+        {
+          "name": "includedServices",
+          "type": "array",
+          "location": "body",
+          "description": "Services that are included in the rate plan"
+        },
+        {
+          "name": "isSubjectToCityTax",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether the rate plan is subject to city tax or not. Default value is `true`"
+        },
+        {
+          "name": "marketSegmentId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the market segment for this rate plan"
+        },
+        {
+          "name": "minGuaranteeType",
+          "type": "string",
+          "location": "body",
+          "description": "The minimum guarantee to be provided when this rate plan is booked so the reservation will be guaranteed to the guest",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the rate plan",
+          "required": true
+        },
+        {
+          "name": "noShowPolicyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the no-show policy valid for this rate plan"
+        },
+        {
+          "name": "priceCalculationMode",
+          "type": "string",
+          "location": "body",
+          "description": "The calculation mode is used when calculating the adults' surcharges and derived rates. Defaults to Truncate. Example: for a rate of 125.99 and a surcharge of +10%, when Truncate is selected, the result would be 125.99 + 12 = 137.99 When Round is selected, the result would be 125.99 + 12.60 = 138.59"
+        },
+        {
+          "name": "pricingRule",
+          "type": "object",
+          "location": "body",
+          "description": "Pricing rule"
+        },
+        {
+          "name": "promoCodes",
+          "type": "array",
+          "location": "body",
+          "description": "The rate codes for promotional and hidden rates. If at least one code is set the rate will be not publicly visible anymore and only be offered when one of the promo codes is given in the offer request. For backward compatibility it is still not possible to set multiple promo codes."
+        },
+        {
+          "name": "restrictions",
+          "type": "object",
+          "location": "body",
+          "description": "Restrictions"
+        },
+        {
+          "name": "surcharges",
+          "type": "array",
+          "location": "body",
+          "description": "Additional charges for more than single occupancy. The percent or absolute value will be added to the manually defined or calculated derived rates. The values for 'adults' must be unique within the list and starting from occupancy of 2 adults. Values higher than the maximum unit group occupancy will be silently ignored. The surcharges are required for all possible occupancies defined by the 'MaxPersons' of the unit group."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-rates-count-get",
+      "description": "To be able to count rates for a corporate rate plan a client must additionaly have the 'rateplans.read-corporate' scope.\u003cbr\u003eYou must have at least one of these scopes: 'rates.read, rates.manage'. Required: id, from, to. Returns the CountModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/rate-plans/{id}/rates/$count",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range to filter the rates by.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-rates-delete",
+      "description": "Deletes all rates in the specifed time range.\u003cbr\u003eYou must have at least one of these scopes: 'rates.delete, rates.manage'. Required: id, from, to. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/rate-plans/{id}/rates",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range to filter the rates by.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-rates-get",
+      "description": "Returns all rates for a specific rate plan within the specified time range. If a rate has not been initialized, it will still be returned, but anything besides the from and to values will be empty. The time range of a rate is defined by the time slice definition of the rate plan. Time ranges with no initialized rates will not be available for sell. To be able to read rates for a corporate rate plan a client must additionally have the 'rateplans.read-corporate' scope.\u003cbr\u003eYou must have at least one of these scopes: 'rates.read, rates.manage'. Required: id, from, to. Optional: pageNumber (default: 1), pageSize (default: 500).",
+      "method": "GET",
+      "path": "/rateplan/v1/rate-plans/{id}/rates",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-rates-patch",
+      "description": "Note that the specified PATCH operations are applied to each and every rate for the specified time ranges. Here is the list of operations that are currently allowed: - Add, replace and remove Price - Add, replace and remove Restrictions\u003cbr\u003eYou must have this scope: 'rates.manage'. Required: id. Optional: rates. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/rate-plans/{id}/rates",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "rates",
+          "type": "array",
+          "location": "body",
+          "description": "Rates"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-by-id-rates-put",
+      "description": "All rates specified in the request will be initialized, or overwritten if they already exist. Make sure that the from and to date and time in the rates match the time slice definition of the rate plan. The easiest way to achieve this is calling the GET /rate-plans/{id}/rates for the time range you want to update and then resend the payload with the set prices and restrictions.\u003cbr\u003eYou must have this scope: 'rates.manage'. Required: id, rates.",
+      "method": "PUT",
+      "path": "/rateplan/v1/rate-plans/{id}/rates",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the rate plan.",
+          "required": true
+        },
+        {
+          "name": "rates",
+          "type": "array",
+          "location": "body",
+          "description": "List of rates",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-count-get",
+      "description": "Returns number of rate plans matching the filter criteria, and depending on client scopes If a client has no additional scopes, only public rate plans are counted. The 'rateplans.read-corporate' scope adds corporate rate plans to the result number.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.read, setup.read, setup.manage'. Optional: propertyId, ratePlanCodes, includedServiceIds (plus 14 more).",
+      "method": "GET",
+      "path": "/rateplan/v1/rate-plans/$count",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return rate plans for the specific property"
+        },
+        {
+          "name": "ratePlanCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans filtered by requested codes"
+        },
+        {
+          "name": "includedServiceIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that have any of the requested included services"
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that are sold though any of the specified channels"
+        },
+        {
+          "name": "promoCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that have any of the requested promo codes"
+        },
+        {
+          "name": "companyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans filtered by requested companies"
+        },
+        {
+          "name": "baseRatePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans derived from any of the specified rate plans"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified unit groups"
+        },
+        {
+          "name": "timeSliceDefinitionIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified time slice definitions"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified unit group types"
+        },
+        {
+          "name": "timeSliceTemplate",
+          "type": "string",
+          "location": "query",
+          "description": "The time slice template, defaults to 'over night'"
+        },
+        {
+          "name": "minGuaranteeTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified min guarantee types"
+        },
+        {
+          "name": "cancellationPolicyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified cancellation policies"
+        },
+        {
+          "name": "noShowPolicyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified no-show policies"
+        },
+        {
+          "name": "isDerived",
+          "type": "bool",
+          "location": "query",
+          "description": "Return only derived or base rate plans"
+        },
+        {
+          "name": "derivationLevelFilter",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter rate plans based on their derivation level.\u003cbr /\u003eYou can provide an array of string expressions which all need to apply.\u003cbr /\u003eEach expression has the form of 'OPERATION_VALUE' where VALUE needs to be of the valid format of the property type and OPERATION can be:\u003cbr /\u003e'eq' for equals\u003cbr /\u003e'neq' for not equals\u003cbr /\u003e'lt' for less than\u003cbr /\u003e'gt' for greater than\u003cbr /\u003e'lte' for less than or equals\u003cbr /\u003e'gte' for greater than or equals\u003cbr /\u003eFor instance\u003cbr /\u003e'eq_5' would mean the value should equal 5\u003cbr /\u003e'lte_7' would mean the value should be less than or equal to 7"
+        },
+        {
+          "name": "includeArchived",
+          "type": "bool",
+          "location": "query",
+          "description": "Return archived rate plans. Defaults to false"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-delete",
+      "description": "Use this call to delete multiple rate plans.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.delete, setup.manage'. Required: ratePlanIds. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/rate-plans",
+      "params": [
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Comma separated list of rate plan IDs, at least one.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-get",
+      "description": "Get the list of rate plans depending on client scopes. If a client has no additional scopes, only public rate plans are returned. The 'rateplans.read-corporate' scope adds corporate rate plans to the response.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.read, setup.read, setup.manage'. Optional: propertyId, ratePlanCodes, includedServiceIds (plus 17 more). Returns the RatePlanListModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/rate-plans",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return rate plans for the specific property"
+        },
+        {
+          "name": "ratePlanCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans filtered by requested codes"
+        },
+        {
+          "name": "includedServiceIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that have any of the requested included services"
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that are sold though any of the specified channels"
+        },
+        {
+          "name": "promoCodes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans that have any of the requested promo codes"
+        },
+        {
+          "name": "companyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans filtered by requested companies"
+        },
+        {
+          "name": "baseRatePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans derived from any of the specified rate plans"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified unit groups"
+        },
+        {
+          "name": "timeSliceDefinitionIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified time slice definitions"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified unit group types"
+        },
+        {
+          "name": "timeSliceTemplate",
+          "type": "string",
+          "location": "query",
+          "description": "The time slice template, defaults to 'over night'"
+        },
+        {
+          "name": "minGuaranteeTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified min guarantee types"
+        },
+        {
+          "name": "cancellationPolicyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified cancellation policies"
+        },
+        {
+          "name": "noShowPolicyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return rate plans with any of the specified no-show policies"
+        },
+        {
+          "name": "isDerived",
+          "type": "bool",
+          "location": "query",
+          "description": "Return only derived or base rate plans"
+        },
+        {
+          "name": "derivationLevelFilter",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter rate plans based on their derivation level.\u003cbr /\u003eYou can provide an array of string expressions which all need to apply.\u003cbr /\u003eEach expression has the form of 'OPERATION_VALUE' where VALUE needs to be of the valid format of the property type and OPERATION can be:\u003cbr /\u003e'eq' for equals\u003cbr /\u003e'neq' for not equals\u003cbr /\u003e'lt' for less than\u003cbr /\u003e'gt' for greater than\u003cbr /\u003e'lte' for less than or equals\u003cbr /\u003e'gte' for greater than or equals\u003cbr /\u003eFor instance\u003cbr /\u003e'eq_5' would mean the value should equal 5\u003cbr /\u003e'lte_7' would mean the value should be less than or equal to 7"
+        },
+        {
+          "name": "includeArchived",
+          "type": "bool",
+          "location": "query",
+          "description": "Return archived rate plans. Defaults to false"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, unitGroup, cancellationPolicy, services, bookingPeriods, surcharges, ageCategories. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace Name - Replace Description - Replace MinGuaranteeType - Replace PriceCalculationMode - Replace CancellationPolicy - Replace NoShowPolicy - Replace ChannelCodes - Replace Companies - Add, replace and remove PromoCode - Add, replace and remove Restrictions - Add, replace and remove BookingPeriods - Add, replace and remove IsSubjectToCityTax - Add, replace and remove PricingRule - Add, replace and remove Surcharges - Add, replace and remove AgeCategories - Add, replace and remove IncludedServices - Add/Replace/Remove/Update AccountingConfigs - Add, replace and remove MarketSegment/Id\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: ratePlanIds. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/rate-plans",
+      "params": [
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Comma separated list of rate plan IDs, at least one.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rate-plans-post",
+      "description": "Use this call to create a new rate plan. The rate plan will already contain empty rates, fill them later using PUT rates.\u003cbr\u003eYou must have at least one of these scopes: 'rateplans.create, setup.manage'. Required: cancellationPolicyId, channelCodes, code, description, minGuaranteeType, name, propertyId, timeSliceDefinitionId, unitGroupId. Optional: accountingConfigs, ageCategories, bookingPeriods (plus 10 more). Returns the new RatePlanCreatedModel.",
+      "method": "POST",
+      "path": "/rateplan/v1/rate-plans",
+      "params": [
+        {
+          "name": "accountingConfigs",
+          "type": "array",
+          "location": "body",
+          "description": "The collection of accounting configs with validity periods. This is a temporary field, avoid using it."
+        },
+        {
+          "name": "ageCategories",
+          "type": "array",
+          "location": "body",
+          "description": "Additional charges per age category."
+        },
+        {
+          "name": "bookingPeriods",
+          "type": "array",
+          "location": "body",
+          "description": "Time periods when the rate plan is bookable"
+        },
+        {
+          "name": "cancellationPolicyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the cancellation policy valid for this rate plan",
+          "required": true
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "body",
+          "description": "The channel codes the rate plan is sold through",
+          "required": true
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the rate plan that can be shown in reports and table views",
+          "required": true
+        },
+        {
+          "name": "companies",
+          "type": "array",
+          "location": "body",
+          "description": "Companies that can use this rate plan"
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the rate plan",
+          "required": true
+        },
+        {
+          "name": "includedServices",
+          "type": "array",
+          "location": "body",
+          "description": "Services that are included in the rate plan"
+        },
+        {
+          "name": "isSubjectToCityTax",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether the rate plan is subject to city tax or not. Default value is `true`"
+        },
+        {
+          "name": "marketSegmentId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the market segment for this rate plan"
+        },
+        {
+          "name": "minGuaranteeType",
+          "type": "string",
+          "location": "body",
+          "description": "The minimum guarantee to be provided when this rate plan is booked so the reservation will be guaranteed to the guest",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the rate plan",
+          "required": true
+        },
+        {
+          "name": "noShowPolicyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the no-show policy valid for this rate plan"
+        },
+        {
+          "name": "priceCalculationMode",
+          "type": "string",
+          "location": "body",
+          "description": "The calculation mode is used when calculating the adults' surcharges and derived rates. Defaults to Truncate. Example: for a rate of 125.99 and a surcharge of +10%, when Truncate is selected, the result would be 125.99 + 12 = 137.99 When Round is selected, the result would be 125.99 + 12.60 = 138.59"
+        },
+        {
+          "name": "pricingRule",
+          "type": "object",
+          "location": "body",
+          "description": "Pricing rule"
+        },
+        {
+          "name": "promoCodes",
+          "type": "array",
+          "location": "body",
+          "description": "The rate codes for promotional and hidden rates. If at least one code is set the rate will be not publicly visible anymore and only be offered when one of the promo codes is given in the offer request. For backward compatibility it is still not possible to set multiple promo codes."
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property for which the rate plan will be created",
+          "required": true
+        },
+        {
+          "name": "restrictions",
+          "type": "object",
+          "location": "body",
+          "description": "Restrictions"
+        },
+        {
+          "name": "surcharges",
+          "type": "array",
+          "location": "body",
+          "description": "Additional charges for more than single occupancy. The percent or absolute value will be added to the manually defined or calculated derived rates. The values for 'adults' must be unique within the list and starting from occupancy of 2 adults. Values higher than the maximum unit group occupancy will be silently ignored. The surcharges are required for all possible occupancies defined by the 'MaxPersons' of the unit group."
+        },
+        {
+          "name": "timeSliceDefinitionId",
+          "type": "string",
+          "location": "body",
+          "description": "Defines the time periods for which the unit group related to this rate plan is rented out",
+          "required": true
+        },
+        {
+          "name": "unitGroupId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the unit group offered with this rate plan",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_rates-patch",
+      "description": "Note that the specified PATCH operations are applied to each and every rate for the specified time range. Here is the list of operations that are currently allowed: - Add, replace and remove Price - Add, replace and remove Restrictions\u003cbr\u003eYou must have this scope: 'rates.manage'. Required: ratePlanIds, from, to. Optional: weekDays. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/rates",
+      "params": [
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter rates for patching by rate plan ids",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range to filter the rates by.",
+          "required": true
+        },
+        {
+          "name": "weekDays",
+          "type": "array",
+          "location": "query",
+          "description": "The weekdays that will be patched. If not specified, all weekdays will be patched."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-by-id-delete",
+      "description": "Use this call to delete a service.\u003cbr\u003eYou must have at least one of these scopes: 'services.create, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/rateplan/v1/services/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the service.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-by-id-get",
+      "description": "Get a specific service.\u003cbr\u003eYou must have at least one of these scopes: 'services.read, setup.read, setup.manage'. Required: id. Optional: languages, expand. Returns the ServiceModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/services/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the service.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-by-id-head",
+      "description": "Check if a service exists by id.\u003cbr\u003eYou must have at least one of these scopes: 'services.read, setup.read, setup.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/rateplan/v1/services/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the service.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace Name - Replace Description - Replace DefaultGrossPrice - Replace PricingUnit - Replace PostNextDay - Replace Availability - Add/Replace/Remove/Update AccountingConfigs - Replace ChannelCodes - Replace AgeCategoryId\u003cbr\u003eYou must have at least one of these scopes: 'services.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/rateplan/v1/services/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the service.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-count-get",
+      "description": "Returns number of services\u003cbr\u003eYou must have at least one of these scopes: 'services.read, setup.read, setup.manage'. Optional: propertyId, textSearch, onlySoldAsExtras (plus 2 more).",
+      "method": "GET",
+      "path": "/rateplan/v1/services/$count",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter services by the specified property"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all services for the provided free text. Currently it only looks up if the service name contains one of the provided values."
+        },
+        {
+          "name": "onlySoldAsExtras",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to true, return only services that can be sold as extras. Otherwise, it returns both, extras, and include-only."
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "query",
+          "description": "The channel codes the service is sold through"
+        },
+        {
+          "name": "serviceTypes",
+          "type": "array",
+          "location": "query",
+          "description": "The service types offered"
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-get",
+      "description": "Get the list of services.\u003cbr\u003eYou must have at least one of these scopes: 'services.read, setup.read, setup.manage'. Optional: propertyId, textSearch, onlySoldAsExtras (plus 5 more). Returns the ServiceListModel.",
+      "method": "GET",
+      "path": "/rateplan/v1/services",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter services by the specified property"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all services for the provided free text. Currently it only looks up if the service name contains one of the provided values."
+        },
+        {
+          "name": "onlySoldAsExtras",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to true, return only services that can be sold as extras. Otherwise, it returns both, extras, and include-only."
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "query",
+          "description": "The channel codes the service is sold through"
+        },
+        {
+          "name": "serviceTypes",
+          "type": "array",
+          "location": "query",
+          "description": "The service types offered"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "rateplan_services-post",
+      "description": "Create a service.\u003cbr\u003eYou must have at least one of these scopes: 'services.create, setup.manage'. Required: code, defaultGrossPrice, description, name, postNextDay, pricingUnit, propertyId. Optional: accountingConfigs, ageCategoryId, availability (plus 1 more). Returns the new ServiceCreatedModel.",
+      "method": "POST",
+      "path": "/rateplan/v1/services",
+      "params": [
+        {
+          "name": "accountingConfigs",
+          "type": "array",
+          "location": "body",
+          "description": "The collection of accounting configs with validity periods. This is a temporary field, avoid using it."
+        },
+        {
+          "name": "ageCategoryId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the age category associated with this service."
+        },
+        {
+          "name": "availability",
+          "type": "object",
+          "location": "body",
+          "description": "Availability"
+        },
+        {
+          "name": "channelCodes",
+          "type": "array",
+          "location": "body",
+          "description": "The channel codes the service is sold through. When no channels are defined, the service is sold only in a package"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the service that can be shown in reports and table views",
+          "required": true
+        },
+        {
+          "name": "defaultGrossPrice",
+          "type": "object",
+          "location": "body",
+          "description": "Default gross price",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the service",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the service",
+          "required": true
+        },
+        {
+          "name": "postNextDay",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether the service is delivered and posted on the same business date as the accommodation, or on the next day.",
+          "required": true
+        },
+        {
+          "name": "pricingUnit",
+          "type": "string",
+          "location": "body",
+          "description": "Defines the granularity for which this item is offered and priced.",
+          "required": true
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property where the item will be created",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "settings_age-categories-by-id-delete",
+      "description": "Use this call to delete an age category. You can only delete an age category if it is not already used in a rate plan to define age specific prices. \u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/settings/v1/age-categories/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the age category.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "settings_age-categories-by-id-get",
+      "description": "Get an age category by id.\u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Required: id. Optional: languages. Returns the AgeCategoryModel.",
+      "method": "GET",
+      "path": "/settings/v1/age-categories/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the age category.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        }
+      ]
+    },
+    {
+      "name": "settings_age-categories-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Replace name, minimum age and maximum age \u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/settings/v1/age-categories/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the age category to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "settings_age-categories-get",
+      "description": "Get the list of age categories. \u003cbr\u003eYou must have at least one of these scopes: 'settings.read, setup.read, setup.manage'. Required: propertyId. Returns the AgeCategoryListModel.",
+      "method": "GET",
+      "path": "/settings/v1/age-categories",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return age categories for the specific property",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "settings_age-categories-post",
+      "description": "Use this call to create a new age category. The age ranges for categories must not overlap each other and the allowed values span from 0 to 17. \u003cbr\u003eYou must have at least one of these scopes: 'settings.manage, setup.manage'. Required: code, maxAge, minAge, name, propertyId. Returns the new AgeCategoryCreatedModel.",
+      "method": "POST",
+      "path": "/settings/v1/age-categories",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the age category",
+          "required": true
+        },
+        {
+          "name": "maxAge",
+          "type": "int",
+          "location": "body",
+          "description": "The maximum age for the age category. The specified value is included in the age range and the maximum value is 17",
+          "required": true
+        },
+        {
+          "name": "minAge",
+          "type": "int",
+          "location": "body",
+          "description": "The minimum age for the age category. The specified value is included in the age range",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the age category",
+          "required": true
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property for which the age category will be created",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

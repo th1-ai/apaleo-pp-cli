@@ -1,0 +1,236 @@
+{
+  "api_name": "apaleo-inventory",
+  "novelty_score": 0,
+  "alternatives": [
+    {
+      "name": "apaleo/n8n-nodes-apaleo",
+      "url": "https://github.com/apaleo/n8n-nodes-apaleo",
+      "language": "TypeScript",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 18,
+      "has_json_output": false,
+      "has_auth_support": false
+    },
+    {
+      "name": "apaleo/gsheet-addon",
+      "url": "https://github.com/apaleo/gsheet-addon",
+      "language": "TypeScript",
+      "install_method": "",
+      "stars": 0,
+      "last_updated": "",
+      "command_count": 8,
+      "has_json_output": false,
+      "has_auth_support": false
+    }
+  ],
+  "gaps": [],
+  "patterns": [],
+  "recommendation": "proceed",
+  "researched_at": "2026-05-11T07:38:00Z",
+  "novel_features": [
+    {
+      "name": "Portfolio overview",
+      "command": "portfolio-overview",
+      "description": "One row per property with status, unit count, brand, country — replacing N UI tabs for chain operators.",
+      "rationale": "The apaleo UI is property-scoped; no endpoint returns the cross-property roll-up.",
+      "example": "apaleo-inventory-pp-cli portfolio-overview --agent",
+      "why_it_matters": "Agents managing \u003e2 properties get one structured view instead of N round-trips.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Property config drift",
+      "command": "config-drift",
+      "description": "Group properties by brand and flag mismatched currency, timezone, country, or terms across siblings.",
+      "rationale": "Drift is invisible until invoices print the wrong currency. Only a local join can see it.",
+      "example": "apaleo-inventory-pp-cli config-drift --by brand --agent",
+      "why_it_matters": "Surfaces silent config divergence before customer-visible failure.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Unit attribute coverage",
+      "command": "attribute-coverage",
+      "description": "For each unit attribute, count units that have it; ranked to surface under-tagged categories.",
+      "rationale": "No endpoint joins units × attributes; revenue/marketing have to query each unit individually.",
+      "example": "apaleo-inventory-pp-cli attribute-coverage --json",
+      "why_it_matters": "One call vs O(N) calls for portfolio-wide attribute analysis.",
+      "group": "Catalog quality"
+    },
+    {
+      "name": "Brand rollup",
+      "command": "brand-rollup",
+      "description": "Properties grouped by brand with unit count, country breakdown, status mix, archive count.",
+      "rationale": "Marketing ops needs this weekly; today it's a spreadsheet pull.",
+      "example": "apaleo-inventory-pp-cli brand-rollup --agent",
+      "why_it_matters": "Weekly brand KPI snapshot for revenue/marketing leads.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Property action audit",
+      "command": "action-audit",
+      "description": "Surface every property currently archived (or recently archived/cloned/reset) with metadata.",
+      "rationale": "Property action history is not exposed in the UI as a list view.",
+      "example": "apaleo-inventory-pp-cli action-audit --since 90d --agent",
+      "why_it_matters": "Compliance / audit trail without manually opening N property pages.",
+      "group": "Audit"
+    },
+    {
+      "name": "Allowed-action query",
+      "command": "actionable",
+      "description": "Filter properties or units by which actions[] are currently allowed (SetLive, Archive, Reset).",
+      "rationale": "apaleo returns an actions[] array describing valid transitions; no endpoint queries by it.",
+      "example": "apaleo-inventory-pp-cli actionable --type property --action SetLive --json",
+      "why_it_matters": "Agents stop guessing which property actions will be accepted.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Local unit search",
+      "command": "unit-search",
+      "description": "Offline FTS5 across unit name, code, description, attributes — faster than API textSearch.",
+      "rationale": "API textSearch hits the network; local FTS5 returns instantly on 10K units.",
+      "example": "apaleo-inventory-pp-cli unit-search 'kingsize sea view' --json",
+      "why_it_matters": "Sub-second lookups for agent workflows that need unit selection.",
+      "group": "Local state that compounds"
+    }
+  ],
+  "novel_features_built": [
+    {
+      "name": "Portfolio overview",
+      "command": "portfolio-overview",
+      "description": "One row per property with status, unit count, brand, country — replacing N UI tabs for chain operators.",
+      "rationale": "The apaleo UI is property-scoped; no endpoint returns the cross-property roll-up.",
+      "example": "apaleo-inventory-pp-cli portfolio-overview --agent",
+      "why_it_matters": "Agents managing \u003e2 properties get one structured view instead of N round-trips.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Property config drift",
+      "command": "config-drift",
+      "description": "Group properties by brand and flag mismatched currency, timezone, country, or terms across siblings.",
+      "rationale": "Drift is invisible until invoices print the wrong currency. Only a local join can see it.",
+      "example": "apaleo-inventory-pp-cli config-drift --by brand --agent",
+      "why_it_matters": "Surfaces silent config divergence before customer-visible failure.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Unit attribute coverage",
+      "command": "attribute-coverage",
+      "description": "For each unit attribute, count units that have it; ranked to surface under-tagged categories.",
+      "rationale": "No endpoint joins units × attributes; revenue/marketing have to query each unit individually.",
+      "example": "apaleo-inventory-pp-cli attribute-coverage --json",
+      "why_it_matters": "One call vs O(N) calls for portfolio-wide attribute analysis.",
+      "group": "Catalog quality"
+    },
+    {
+      "name": "Brand rollup",
+      "command": "brand-rollup",
+      "description": "Properties grouped by brand with unit count, country breakdown, status mix, archive count.",
+      "rationale": "Marketing ops needs this weekly; today it's a spreadsheet pull.",
+      "example": "apaleo-inventory-pp-cli brand-rollup --agent",
+      "why_it_matters": "Weekly brand KPI snapshot for revenue/marketing leads.",
+      "group": "Portfolio operations"
+    },
+    {
+      "name": "Property action audit",
+      "command": "action-audit",
+      "description": "Surface every property currently archived (or recently archived/cloned/reset) with metadata.",
+      "rationale": "Property action history is not exposed in the UI as a list view.",
+      "example": "apaleo-inventory-pp-cli action-audit --since 90d --agent",
+      "why_it_matters": "Compliance / audit trail without manually opening N property pages.",
+      "group": "Audit"
+    },
+    {
+      "name": "Allowed-action query",
+      "command": "actionable",
+      "description": "Filter properties or units by which actions[] are currently allowed (SetLive, Archive, Reset).",
+      "rationale": "apaleo returns an actions[] array describing valid transitions; no endpoint queries by it.",
+      "example": "apaleo-inventory-pp-cli actionable --type property --action SetLive --json",
+      "why_it_matters": "Agents stop guessing which property actions will be accepted.",
+      "group": "Agent-native plumbing"
+    },
+    {
+      "name": "Local unit search",
+      "command": "unit-search",
+      "description": "Offline FTS5 across unit name, code, description, attributes — faster than API textSearch.",
+      "rationale": "API textSearch hits the network; local FTS5 returns instantly on 10K units.",
+      "example": "apaleo-inventory-pp-cli unit-search 'kingsize sea view' --json",
+      "why_it_matters": "Sub-second lookups for agent workflows that need unit selection.",
+      "group": "Local state that compounds"
+    }
+  ],
+  "narrative": {
+    "display_name": "apaleo Inventory",
+    "headline": "First apaleo Inventory CLI. Portfolio-wide overviews, config drift detection, and dry-run-safe bulk unit ops that the web UI cannot do.",
+    "value_prop": "Mirrors all 18 Inventory endpoints, syncs properties, units, unit groups, and attributes into a local SQLite store with FTS5, then layers on transcendence commands like portfolio-overview, config-drift, and brand-rollup that require local joins no SDK or no-code wrapper offers. Auto-paginates list endpoints and supports --dry-run on every mutation.",
+    "auth_narrative": "OAuth 2.0 client credentials against identity.apaleo.com. Scopes required: properties.read|manage, units.read|manage, unit-groups.read|manage, setup.manage. Set APALEO_CLIENT_ID and APALEO_CLIENT_SECRET, then run apaleo-inventory-pp-cli auth login.",
+    "quickstart": [
+      {
+        "command": "apaleo-inventory-pp-cli doctor",
+        "comment": "Verify OAuth credentials and API reachability."
+      },
+      {
+        "command": "apaleo-inventory-pp-cli sync",
+        "comment": "Pull all properties, units, unit-groups, and unit-attributes into the local SQLite store."
+      },
+      {
+        "command": "apaleo-inventory-pp-cli portfolio-overview --agent",
+        "comment": "One row per property: status, unit count, brand, country."
+      },
+      {
+        "command": "apaleo-inventory-pp-cli config-drift --by brand --agent",
+        "comment": "Flag properties whose currency/timezone/country differs from siblings under the same brand."
+      },
+      {
+        "command": "apaleo-inventory-pp-cli unit-search 'kingsize sea view' --json",
+        "comment": "Offline FTS5 across unit name/code/description."
+      }
+    ],
+    "troubleshoots": [
+      {
+        "symptom": "401 Unauthorized on every call",
+        "fix": "Run 'apaleo-inventory-pp-cli auth login' to refresh the token; the OAuth client_credentials token expires after 1 hour."
+      },
+      {
+        "symptom": "config-drift returns nothing",
+        "fix": "Run 'sync' first — drift detection runs against the local store, not the live API."
+      },
+      {
+        "symptom": "unit-search returns 'no FTS index'",
+        "fix": "Run 'sync' to populate the units_fts virtual table before searching."
+      }
+    ],
+    "when_to_use": "Use this CLI for anything cross-property: portfolio-wide audits, brand rollups, config consistency checks, bulk unit onboarding. For one-property edits, the apaleo web UI is usually faster. For reservations/bookings/blocks/groups, use apaleo-booking-pp-cli.",
+    "recipes": [
+      {
+        "title": "Friday portfolio audit",
+        "command": "apaleo-inventory-pp-cli portfolio-overview --agent --select id,name,status,unitCount,brand,country",
+        "explanation": "One row per property; dotted-path --select keeps the response under 1KB for agent context."
+      },
+      {
+        "title": "Find brand inconsistencies",
+        "command": "apaleo-inventory-pp-cli config-drift --by brand --json",
+        "explanation": "Groups properties by brand and emits a row per property whose currency/timezone/country differs from the brand's majority."
+      },
+      {
+        "title": "Pre-validate a bulk unit import",
+        "command": "apaleo-inventory-pp-cli inventory units-bulk-post --dry-run --json",
+        "explanation": "Run validation against the API without committing; the response carries per-unit conflict reasons."
+      },
+      {
+        "title": "Surface under-tagged units",
+        "command": "apaleo-inventory-pp-cli attribute-coverage --json --select attribute,unitsWith,unitsWithout,coveragePercent",
+        "explanation": "For each unit attribute, return coverage % across the portfolio."
+      }
+    ],
+    "trigger_phrases": [
+      "list all my apaleo properties",
+      "check apaleo config drift",
+      "apaleo brand rollup",
+      "bulk import apaleo units",
+      "find apaleo unit by name",
+      "use apaleo-inventory",
+      "run apaleo-inventory"
+    ]
+  }
+}

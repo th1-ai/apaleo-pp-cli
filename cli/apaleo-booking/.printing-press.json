@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-11T04:51:42.451879Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "apaleo-booking",
+  "display_name": "Apaleo Booking",
+  "cli_name": "apaleo-booking-pp-cli",
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/printing-press/.runstate/apaleo-clis-a036a93a/runs/20260510-183822/specs/booking.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:b068199de911f6f523d05dfb150a9e7913229309d29956036f72339282839877",
+  "run_id": "20260510-202846",
+  "mcp_binary": "apaleo-booking-pp-mcp",
+  "mcp_tool_count": 73,
+  "mcp_ready": "full",
+  "api_version": "v1",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "APALEO_BOOKING_OAUTH2"
+  ],
+  "novel_features": [
+    {
+      "name": "Pre-arrival sweep with risk flags",
+      "command": "arrival-sweep",
+      "description": "Pull arrivals across N properties for the next N days and flag reservations at risk: balance \u003e 0, unit unassigned, missing payment account, not pre-checked-in."
+    },
+    {
+      "name": "Actions-array query",
+      "command": "actionable",
+      "description": "List reservations whose actions[] currently allows the named action (CheckIn, Cancel, NoShow, Amend); with --id, render the full actions x validationMessages matrix for one reservation."
+    },
+    {
+      "name": "No-show detection + bulk action",
+      "command": "noshow-detect",
+      "description": "Find yesterday's Confirmed reservations with no check-in event; with --apply, bulk-mark them no-show via /reservation-actions/{id}/noshow."
+    },
+    {
+      "name": "Occupancy / ADR / RevPAR projection",
+      "command": "occupancy",
+      "description": "Expand reservation time-slices in the local store to project room-nights, occupancy %, ADR, and RevPAR per property per date."
+    },
+    {
+      "name": "Snapshot diff (drift)",
+      "command": "drift",
+      "description": "Diff today's reservation snapshot vs N days ago, group by source / marketSegment / ratePlan, return row-count and ADR delta."
+    },
+    {
+      "name": "Channel / source / segment mix",
+      "command": "revenue-mix",
+      "description": "Group synced reservations by source, channel, ratePlan, or marketSegment; return revenue, room-nights, share-of-mix, vs prior period."
+    },
+    {
+      "name": "Anomaly bottleneck ranker",
+      "command": "bottleneck",
+      "description": "Rolling baseline over reservations_snapshot: properties x dates flagged by abnormal cancellation rate, balance debt, or unassigned-unit ratio; ranked with reason codes."
+    },
+    {
+      "name": "Booking pace forward-look",
+      "command": "pace",
+      "description": "Net new reservations per day for stays in forward window N, vs same window N-weeks-ago; flags pacing gap."
+    },
+    {
+      "name": "Recently modified ledger (webhook substitute)",
+      "command": "since",
+      "description": "Show what changed in the last N hours by table; diff vs prior snapshot for changed-field detail."
+    },
+    {
+      "name": "Deprecated-field migration scan",
+      "command": "migration-scan",
+      "description": "Scan synced bookings/reservations for any record still using a deprecated field; counts + IDs; generalizable via --field."
+    },
+    {
+      "name": "Block pickup ranking",
+      "command": "block-pickup",
+      "description": "Join blocks and reservations locally, compute pickup% (linked reservations / held room-nights), flag blocks washing soon with low pickup."
+    },
+    {
+      "name": "Group balance debt",
+      "command": "group-balance",
+      "description": "Sum unpaid balance across reservations grouped by groupId, rank descending; flag groups with checked-out reservations and outstanding debt."
+    },
+    {
+      "name": "Authorization expiry watch",
+      "command": "auth-expiring",
+      "description": "Join synced authorizations and reservations by arrival window; flag auths expiring before the guest arrives; optional --refresh bulk-refreshes."
+    }
+  ]
+}

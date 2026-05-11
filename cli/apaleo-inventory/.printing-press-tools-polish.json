@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-05-11T07:50:36.131735Z",
+  "cli_dir": "/Users/piers/printing-press/.runstate/apaleo-clis-a036a93a/runs/20260511-093729-inventory/working/apaleo-inventory-pp-cli",
+  "findings": null,
+  "scorecard_before": {
+    "mcp_description_quality": 10,
+    "captured": "2026-05-11T07:50:36.131736Z"
+  }
+}

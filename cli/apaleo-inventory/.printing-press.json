@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-11T07:56:02.160348Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "apaleo-inventory",
+  "display_name": "Apaleo Inventory",
+  "cli_name": "apaleo-inventory-pp-cli",
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/printing-press/.runstate/apaleo-clis-a036a93a/runs/20260511-093729-inventory/inventory-v3.json",
+  "spec_format": "openapi3",
+  "spec_checksum": "sha256:36291778205d78c6d80e2e615134ec0c44802bec4f4ab546a770f5d574e59449",
+  "run_id": "20260511-093729-inventory",
+  "mcp_binary": "apaleo-inventory-pp-mcp",
+  "mcp_tool_count": 35,
+  "mcp_ready": "full",
+  "api_version": "v1",
+  "auth_type": "bearer_token",
+  "auth_env_vars": [
+    "APALEO_INVENTORY_OAUTH2"
+  ],
+  "novel_features": [
+    {
+      "name": "Portfolio overview",
+      "command": "portfolio-overview",
+      "description": "One row per property with status, unit count, brand, country — replacing N UI tabs for chain operators."
+    },
+    {
+      "name": "Property config drift",
+      "command": "config-drift",
+      "description": "Group properties by brand and flag mismatched currency, timezone, country, or terms across siblings."
+    },
+    {
+      "name": "Unit attribute coverage",
+      "command": "attribute-coverage",
+      "description": "For each unit attribute, count units that have it; ranked to surface under-tagged categories."
+    },
+    {
+      "name": "Brand rollup",
+      "command": "brand-rollup",
+      "description": "Properties grouped by brand with unit count, country breakdown, status mix, archive count."
+    },
+    {
+      "name": "Property action audit",
+      "command": "action-audit",
+      "description": "Surface every property currently archived (or recently archived/cloned/reset) with metadata."
+    },
+    {
+      "name": "Allowed-action query",
+      "command": "actionable",
+      "description": "Filter properties or units by which actions[] are currently allowed (SetLive, Archive, Reset)."
+    },
+    {
+      "name": "Local unit search",
+      "command": "unit-search",
+      "description": "Offline FTS5 across unit name, code, description, attributes — faster than API textSearch."
+    }
+  ]
+}

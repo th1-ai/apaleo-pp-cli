@@ -1,0 +1,51 @@
+version: 2
+project_name: apaleo-rate-plan-pp-cli
+changelog:
+  disable: true
+builds:
+  - id: apaleo-rate-plan-pp-cli
+    main: ./cmd/apaleo-rate-plan-pp-cli
+    binary: apaleo-rate-plan-pp-cli
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w -X apaleo-rate-plan-pp-cli/internal/cli.version={{ .Version }}
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+  - id: apaleo-rate-plan-pp-mcp
+    main: ./cmd/apaleo-rate-plan-pp-mcp
+    binary: apaleo-rate-plan-pp-mcp
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+    targets:
+      - darwin_amd64
+      - darwin_arm64
+      - linux_amd64
+      - linux_arm64
+      - windows_amd64
+      - windows_arm64
+archives:
+  - formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+checksum:
+  name_template: checksums.txt
+brews:
+  - name: apaleo-rate-plan-pp-cli
+    repository:
+      owner: piersthackray
+      name: homebrew-tap
+    homepage: "https://github.com/piersthackray/apaleo-rate-plan-pp-cli"
+    description: "First apaleo Rate Plan CLI. Portfolio rate grid, policy coverage audit, promo/corporate code review — all in one..."
+    install: |
+      bin.install "apaleo-rate-plan-pp-cli"
+      bin.install "apaleo-rate-plan-pp-mcp"

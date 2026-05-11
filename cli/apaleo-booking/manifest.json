@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "apaleo-booking-pp-mcp",
+  "display_name": "Apaleo Booking",
+  "version": "4.2.2",
+  "description": "Apaleo Booking API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/apaleo-booking-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/apaleo-booking-pp-mcp",
+      "args": [],
+      "env": {
+        "APALEO_BOOKING_OAUTH2": "${user_config.apaleo_booking_oauth2}"
+      }
+    }
+  },
+  "user_config": {
+    "apaleo_booking_oauth2": {
+      "type": "string",
+      "title": "APALEO_BOOKING_OAUTH2",
+      "description": "Sets APALEO_BOOKING_OAUTH2 for the Apaleo Booking MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-05-11T08:10:57.000786Z",
+  "cli_dir": "/Users/piers/printing-press/.runstate/apaleo-clis-a036a93a/runs/20260511-095620-rateplan/working/apaleo-rateplan-pp-cli",
+  "findings": null,
+  "scorecard_before": {
+    "mcp_description_quality": 10,
+    "captured": "2026-05-11T08:08:18.274179Z"
+  }
+}

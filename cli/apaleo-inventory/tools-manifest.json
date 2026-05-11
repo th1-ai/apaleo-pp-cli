@@ -1,0 +1,1057 @@
+{
+  "api_name": "apaleo-inventory",
+  "base_url": "https://api.example.com",
+  "description": "Setup and manage \u003cb\u003eproperties\u003c/b\u003e (hotels, etc.) and all the entites in them to rent out:\n\u003cb\u003eUnits\u003c/b\u003e such as rooms, parking lots, beds, meeting rooms, etc. Units can be combined into \u003cb\u003egroups\u003c/b\u003e (single rooms, double rooms).",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "APALEO_INVENTORY_OAUTH2"
+    ],
+    "env_var_specs": [
+      {
+        "name": "APALEO_INVENTORY_OAUTH2",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "inventory_properties-by-id-delete",
+      "description": "Use this endpoint to delete a property and all related data: transactional, setup. The property must be in 'Test' status.\u003cbr\u003eYou must have at least one of these scopes: 'properties.manage, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/inventory/v1/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_properties-by-id-get",
+      "description": "Get a property by id.\u003cbr\u003eYou need to be authorized (no particular scope required). Required: id. Optional: languages, expand. Returns the PropertyModel.",
+      "method": "GET",
+      "path": "/inventory/v1/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_properties-by-id-head",
+      "description": "Check if a property exists by id.\u003cbr\u003eYou need to be authorized (no particular scope required). Required: id.",
+      "method": "HEAD",
+      "path": "/inventory/v1/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_properties-by-id-patch",
+      "description": "Here's a list of allowed operations: - Replace Name - Add, replace and remove Description - Replace CompanyName - Add, replace and remove ManagingDirectors - Replace CommercialRegisterEntry - Replace TaxId - Replace Location - Add, replace and remove BankAccount - Replace PaymentTerms - Set IsTemplate\u003cbr\u003eYou must have at least one of these scopes: 'properties.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/inventory/v1/properties/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_properties-count-get",
+      "description": "Return total count of properties\u003cbr\u003eYou need to be authorized (no particular scope required). Returns the CountModel.",
+      "method": "GET",
+      "path": "/inventory/v1/properties/$count",
+      "params": []
+    },
+    {
+      "name": "inventory_properties-get",
+      "description": "Get the list of properties.\u003cbr\u003eYou need to be authorized (no particular scope required). Optional: status, includeArchived, countryCode (plus 3 more). Returns the PropertyListModel.",
+      "method": "GET",
+      "path": "/inventory/v1/properties",
+      "params": [
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by property status"
+        },
+        {
+          "name": "includeArchived",
+          "type": "bool",
+          "location": "query",
+          "description": "Include archived properties in the result. If not set, or set to false, it only returns non-archived properties"
+        },
+        {
+          "name": "countryCode",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by country code"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_properties-post",
+      "description": "Use this call to create a new property.\u003cbr\u003eYou must have at least one of these scopes: 'properties.create, setup.manage'. Required: code, commercialRegisterEntry, companyName, currencyCode, defaultCheckInTime, defaultCheckOutTime, location, name, paymentTerms, taxId, timeZone. Optional: bankAccount, description, managingDirectors. Returns the new PropertyCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/properties",
+      "params": [
+        {
+          "name": "bankAccount",
+          "type": "object",
+          "location": "body",
+          "description": "Bank account"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the property that can be shown in reports and table views",
+          "required": true
+        },
+        {
+          "name": "commercialRegisterEntry",
+          "type": "string",
+          "location": "body",
+          "description": "The entry in the Commercial Reigster of the company running the property, as it should appear on invoices",
+          "required": true
+        },
+        {
+          "name": "companyName",
+          "type": "string",
+          "location": "body",
+          "description": "The legal name of the company running the property.",
+          "required": true
+        },
+        {
+          "name": "currencyCode",
+          "type": "string",
+          "location": "body",
+          "description": "The currency a property works with.",
+          "required": true
+        },
+        {
+          "name": "defaultCheckInTime",
+          "type": "string",
+          "location": "body",
+          "description": "The default check-in time\u003cbr /\u003eA time (without fractional second part) as defined in the \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "defaultCheckOutTime",
+          "type": "string",
+          "location": "body",
+          "description": "The default check-out time\u003cbr /\u003eA time (without fractional second part) as defined in the \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the property"
+        },
+        {
+          "name": "location",
+          "type": "object",
+          "location": "body",
+          "description": "Location",
+          "required": true
+        },
+        {
+          "name": "managingDirectors",
+          "type": "string",
+          "location": "body",
+          "description": "The managing director(s) of the company, as they should appear on invoices"
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the property",
+          "required": true
+        },
+        {
+          "name": "paymentTerms",
+          "type": "object",
+          "location": "body",
+          "description": "The payment terms used for all rate plans",
+          "required": true
+        },
+        {
+          "name": "taxId",
+          "type": "string",
+          "location": "body",
+          "description": "The Tax-ID of the company running the property, as it should appear on invoices",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "location": "body",
+          "description": "The time zone name of the property from the IANA Time Zone Database. (see: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_property-actions-by-id-archive-put",
+      "description": "Use this endpoint to archive an existing live property This operation set the IsArchived flag to true\u003cbr\u003eYou must have at least one of these scopes: 'properties.manage, setup.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/inventory/v1/property-actions/{id}/archive",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_property-actions-by-id-clone-post",
+      "description": "Use this call to clone a specific property. This operation creates a new property with inventory and rate plans from the specified property.\u003cbr\u003eYou must have at least one of these scopes: 'properties.create, setup.manage'. Required: id, code, commercialRegisterEntry, companyName, currencyCode, defaultCheckInTime, defaultCheckOutTime, location, name, paymentTerms, taxId, timeZone. Optional: bankAccount, description, managingDirectors. Returns the new PropertyCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/property-actions/{id}/clone",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property.",
+          "required": true
+        },
+        {
+          "name": "bankAccount",
+          "type": "object",
+          "location": "body",
+          "description": "Bank account"
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the property that can be shown in reports and table views",
+          "required": true
+        },
+        {
+          "name": "commercialRegisterEntry",
+          "type": "string",
+          "location": "body",
+          "description": "The entry in the Commercial Reigster of the company running the property, as it should appear on invoices",
+          "required": true
+        },
+        {
+          "name": "companyName",
+          "type": "string",
+          "location": "body",
+          "description": "The legal name of the company running the property.",
+          "required": true
+        },
+        {
+          "name": "currencyCode",
+          "type": "string",
+          "location": "body",
+          "description": "The currency a property works with.",
+          "required": true
+        },
+        {
+          "name": "defaultCheckInTime",
+          "type": "string",
+          "location": "body",
+          "description": "The default check-in time\u003cbr /\u003eA time (without fractional second part) as defined in the \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "defaultCheckOutTime",
+          "type": "string",
+          "location": "body",
+          "description": "The default check-out time\u003cbr /\u003eA time (without fractional second part) as defined in the \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the property"
+        },
+        {
+          "name": "location",
+          "type": "object",
+          "location": "body",
+          "description": "Location",
+          "required": true
+        },
+        {
+          "name": "managingDirectors",
+          "type": "string",
+          "location": "body",
+          "description": "The managing director(s) of the company, as they should appear on invoices"
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the property",
+          "required": true
+        },
+        {
+          "name": "paymentTerms",
+          "type": "object",
+          "location": "body",
+          "description": "The payment terms used for all rate plans",
+          "required": true
+        },
+        {
+          "name": "taxId",
+          "type": "string",
+          "location": "body",
+          "description": "The Tax-ID of the company running the property, as it should appear on invoices",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "location": "body",
+          "description": "The time zone name of the property from the IANA Time Zone Database. (see: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_property-actions-by-id-reset-put",
+      "description": "Use this endpoint to delete all transactional data related to some test property This operation deletes all transactional data related to the specified property. The property must be in 'Test' status.\u003cbr\u003eYou must have at least one of these scopes: 'properties.manage, setup.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/inventory/v1/property-actions/{id}/reset",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_property-actions-by-id-set-live-put",
+      "description": "Use this endpoint to move an existing test property to live This operation changes the property status to 'Live'\u003cbr\u003eYou must have at least one of these scopes: 'properties.manage, setup.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/inventory/v1/property-actions/{id}/set-live",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the property",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_types-countries-get",
+      "description": "Returns a list of ISO country codes that could be used to create properties.\u003cbr\u003eYou need to be authorized (no particular scope required).",
+      "method": "GET",
+      "path": "/inventory/v1/types/countries",
+      "params": []
+    },
+    {
+      "name": "inventory_unit-actions-by-id-archive-put",
+      "description": "Archive the specific unit. This action makes unit unavailable for all operations and cannot be undone.\u003cbr\u003eYou must have this scope: 'setup.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/inventory/v1/unit-actions/{id}/archive",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the unit that should be archived.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-by-id-delete",
+      "description": "Deletes unit attribute\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.delete, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/inventory/v1/unit-attributes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of unit attribute",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-by-id-get",
+      "description": "Get unit attribute by id\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.read, setup.read, setup.manage'. Required: id. Returns the UnitAttributeDefinitionModel.",
+      "method": "GET",
+      "path": "/inventory/v1/unit-attributes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit attribute",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-by-id-head",
+      "description": "Check if a unit attribute exists\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.read, setup.read, setup.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/inventory/v1/unit-attributes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit attribute.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-by-id-patch",
+      "description": "Here's a list of allowed operations: - Replace / Remove Description\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/inventory/v1/unit-attributes/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of unit attribute",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-get",
+      "description": "Get unit attribute list\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.read, setup.read, setup.manage'. Optional: pageNumber (default: 1), pageSize (default: 500). Returns the UnitAttributeDefinitionListModel.",
+      "method": "GET",
+      "path": "/inventory/v1/unit-attributes",
+      "params": [
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-attributes-post",
+      "description": "Use this call to create a new unit attribute.\u003cbr\u003eYou must have at least one of these scopes: 'unitattributes.create, setup.manage'. Required: name. Optional: description. Returns the new UnitAttributeDefinitionCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/unit-attributes",
+      "params": [
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "The description of the unit attribute"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "The name of the unit attribute",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-by-id-delete",
+      "description": "Use this call to delete a unit group.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.delete, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/inventory/v1/unit-groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit group.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-by-id-get",
+      "description": "Get a unit group by id.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.read, setup.read, setup.manage'. Required: id. Optional: languages, expand. Returns the UnitGroupModel.",
+      "method": "GET",
+      "path": "/inventory/v1/unit-groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit group.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, connectedUnitGroups. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-by-id-head",
+      "description": "Check if a unit group exists by id.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.read, setup.read, setup.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/inventory/v1/unit-groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit group.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-by-id-put",
+      "description": "Use this call to modify a unit group.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.manage, setup.manage'. Required: id, description, name. Optional: connectedUnitGroups, maxPersons, rank.",
+      "method": "PUT",
+      "path": "/inventory/v1/unit-groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit group.",
+          "required": true
+        },
+        {
+          "name": "connectedUnitGroups",
+          "type": "array",
+          "location": "body",
+          "description": "The list of connected unit groups this unit group is composed of"
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the unit group",
+          "required": true
+        },
+        {
+          "name": "maxPersons",
+          "type": "int",
+          "location": "body",
+          "description": "Maximum number of persons for the unit group. If this value is increased, the surcharges for the related rate plans must be specified in order for the rate plans to be sellable for the new possible occupancies."
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the unit group",
+          "required": true
+        },
+        {
+          "name": "rank",
+          "type": "int",
+          "location": "body",
+          "description": "The unit group rank Restrictions: - Should be greater or equal to one"
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-count-get",
+      "description": "Returns number of unit groups matching the filter criteria\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.read, setup.read, setup.manage'. Optional: propertyId, unitGroupTypes.",
+      "method": "GET",
+      "path": "/inventory/v1/unit-groups/$count",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return unit groups for specific property"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Unit group types"
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-get",
+      "description": "Get the list of unit groups.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.read, setup.read, setup.manage'. Optional: propertyId, unitGroupTypes, pageNumber (default: 1) (plus 2 more). Returns the UnitGroupListModel.",
+      "method": "GET",
+      "path": "/inventory/v1/unit-groups",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return unit groups for specific property"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Unit group types"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, connectedUnitGroups. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_unit-groups-post",
+      "description": "Use this call to create a new unit group.\u003cbr\u003eYou must have at least one of these scopes: 'unitgroups.create, setup.manage'. Required: code, description, maxPersons, name, propertyId. Optional: connectedUnitGroups, rank, type. Returns the new UnitGroupCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/unit-groups",
+      "params": [
+        {
+          "name": "code",
+          "type": "string",
+          "location": "body",
+          "description": "The code for the unit group that can be shown in reports and table views",
+          "required": true
+        },
+        {
+          "name": "connectedUnitGroups",
+          "type": "array",
+          "location": "body",
+          "description": "The list of connected unit groups this unit group is composed of"
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the unit group",
+          "required": true
+        },
+        {
+          "name": "maxPersons",
+          "type": "int",
+          "location": "body",
+          "description": "Maximum number of persons for the unit group",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "object",
+          "location": "body",
+          "description": "The name for the unit group",
+          "required": true
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property where unit group will be created",
+          "required": true
+        },
+        {
+          "name": "rank",
+          "type": "int",
+          "location": "body",
+          "description": "The unit group rank Restrictions: - Should be greater or equal to one"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "location": "body",
+          "description": "The unit group type"
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-bulk-post",
+      "description": "Use this call to create multiple units, following a naming rule.\u003cbr\u003eYou must have at least one of these scopes: 'units.create, setup.manage'. Required: units. Returns the new BulkUnitsCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/units/bulk",
+      "params": [
+        {
+          "name": "units",
+          "type": "array",
+          "location": "body",
+          "description": "Units",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-by-id-delete",
+      "description": "Use this call to delete a unit.\u003cbr\u003eYou must have at least one of these scopes: 'units.delete, setup.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/inventory/v1/units/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-by-id-get",
+      "description": "Get a unit by id.\u003cbr\u003eYou must have at least one of these scopes: 'units.read, setup.read, setup.manage'. Required: id. Optional: languages, expand. Returns the UnitModel.",
+      "method": "GET",
+      "path": "/inventory/v1/units/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit.",
+          "required": true
+        },
+        {
+          "name": "languages",
+          "type": "array",
+          "location": "query",
+          "description": "'all' or comma separated list of two-letter language codes (ISO Alpha-2)"
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, unitGroup, connectedUnits, actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-by-id-head",
+      "description": "Check if a unit exists by id.\u003cbr\u003eYou must have at least one of these scopes: 'units.read, setup.read, setup.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/inventory/v1/units/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-by-id-patch",
+      "description": "Here's a list of allowed operations: - Set unit condition - Set unit description - Set unit name - Set unit unitGroupId - Set unit maxPersons - Add unit attribute - Remove unit attribute\u003cbr\u003eYou must have at least one of these scopes: 'units.manage, setup.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/inventory/v1/units/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-count-get",
+      "description": "Returns number of units matching the filter criteria\u003cbr\u003eYou must have at least one of these scopes: 'units.read, setup.read, setup.manage'. Optional: propertyId, unitGroupId, unitGroupIds (plus 6 more).",
+      "method": "GET",
+      "path": "/inventory/v1/units/$count",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return units for specific property"
+        },
+        {
+          "name": "unitGroupId",
+          "type": "string",
+          "location": "query",
+          "description": "Return units for the specific unit group - \u003cb\u003eDEPRECATED: This property will be removed 20.04.2022. Use `UnitGroupIds` instead\u003c/b\u003e"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return units with the specific unit groups"
+        },
+        {
+          "name": "unitAttributeIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return units with the specific unit attributes"
+        },
+        {
+          "name": "isOccupied",
+          "type": "bool",
+          "location": "query",
+          "description": "Return only occupied or vacant units"
+        },
+        {
+          "name": "maintenanceType",
+          "type": "string",
+          "location": "query",
+          "description": "Return units with the specific maintenance type"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "query",
+          "description": "Return units with a specific condition"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all units where the provided text is contained in the unit name. The search is case insensitive."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Return active units, archived units, or all units. Defaults to active."
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-get",
+      "description": "Get the list of units.\u003cbr\u003eYou must have at least one of these scopes: 'units.read, setup.read, setup.manage'. Optional: propertyId, unitGroupId, unitGroupIds (plus 9 more). Returns the UnitListModel.",
+      "method": "GET",
+      "path": "/inventory/v1/units",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "Return units for specific property"
+        },
+        {
+          "name": "unitGroupId",
+          "type": "string",
+          "location": "query",
+          "description": "Return units for the specific unit group - \u003cb\u003eDEPRECATED: This property will be removed 20.04.2022. Use `UnitGroupIds` instead\u003c/b\u003e"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return units with the specific unit groups"
+        },
+        {
+          "name": "unitAttributeIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return units with the specific unit attributes"
+        },
+        {
+          "name": "isOccupied",
+          "type": "bool",
+          "location": "query",
+          "description": "Return only occupied or vacant units"
+        },
+        {
+          "name": "maintenanceType",
+          "type": "string",
+          "location": "query",
+          "description": "Return units with the specific maintenance type"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "query",
+          "description": "Return units with a specific condition"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all units where the provided text is contained in the unit name. The search is case insensitive."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "location": "query",
+          "description": "Return active units, archived units, or all units. Defaults to active."
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, unitGroup, connectedUnits, actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-patch",
+      "description": "Here's a list of allowed operations: - Set unit condition - Set unit description - Set unit name - Set unit unitGroupId - Set unit maxPersons - Add unit attribute - Remove unit attribute\u003cbr\u003eYou must have at least one of these scopes: 'units.manage, setup.manage'. Required: unitIds. Partial update.",
+      "method": "PATCH",
+      "path": "/inventory/v1/units",
+      "params": [
+        {
+          "name": "unitIds",
+          "type": "array",
+          "location": "query",
+          "description": "Unit ids",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inventory_units-post",
+      "description": "Use this call to create a new unit.\u003cbr\u003eYou must have at least one of these scopes: 'units.create, setup.manage'. Required: description, maxPersons, name, propertyId. Optional: attributes, condition, connectedUnits (plus 1 more). Returns the new UnitCreatedModel.",
+      "method": "POST",
+      "path": "/inventory/v1/units",
+      "params": [
+        {
+          "name": "attributes",
+          "type": "array",
+          "location": "body",
+          "description": "Collection of user defined attributes of unit"
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "location": "body",
+          "description": "Condition of the unit"
+        },
+        {
+          "name": "connectedUnits",
+          "type": "array",
+          "location": "body",
+          "description": "The list of units this unit is composed of"
+        },
+        {
+          "name": "description",
+          "type": "object",
+          "location": "body",
+          "description": "The description for the unit",
+          "required": true
+        },
+        {
+          "name": "maxPersons",
+          "type": "int",
+          "location": "body",
+          "description": "Maximum number of persons for the unit",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "The name for the unit",
+          "required": true
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property where the unit will be created",
+          "required": true
+        },
+        {
+          "name": "unitGroupId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the unit group"
+        }
+      ]
+    }
+  ]
+}

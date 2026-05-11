@@ -1,0 +1,39 @@
+{
+  "manifest_version": "0.3",
+  "name": "apaleo-inventory-pp-mcp",
+  "display_name": "Apaleo Inventory",
+  "version": "4.2.2",
+  "description": "Apaleo Inventory API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/apaleo-inventory-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/apaleo-inventory-pp-mcp",
+      "args": [],
+      "env": {
+        "APALEO_INVENTORY_OAUTH2": "${user_config.apaleo_inventory_oauth2}"
+      }
+    }
+  },
+  "user_config": {
+    "apaleo_inventory_oauth2": {
+      "type": "string",
+      "title": "APALEO_INVENTORY_OAUTH2",
+      "description": "Sets APALEO_INVENTORY_OAUTH2 for the Apaleo Inventory MCP server.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

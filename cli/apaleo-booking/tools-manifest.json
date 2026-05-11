@@ -1,0 +1,2660 @@
+{
+  "api_name": "apaleo-booking",
+  "base_url": "https://api.example.com",
+  "description": "Resources and methods to manage guest journeys.",
+  "mcp_ready": "full",
+  "http_transport": "standard",
+  "auth": {
+    "type": "bearer_token",
+    "header": "Authorization",
+    "env_vars": [
+      "APALEO_BOOKING_OAUTH2"
+    ],
+    "env_var_specs": [
+      {
+        "name": "APALEO_BOOKING_OAUTH2",
+        "kind": "per_call",
+        "required": true,
+        "sensitive": true,
+        "inferred": true
+      }
+    ]
+  },
+  "required_headers": [],
+  "tools": [
+    {
+      "name": "booking_authorization-actions-by-authorization-id-cancel-put",
+      "description": "\u003cbr\u003eYou must have this scope: 'authorizations.manage'. Required: authorizationId.",
+      "method": "PUT",
+      "path": "/booking/v1/authorization-actions/{authorizationId}/cancel",
+      "params": [
+        {
+          "name": "authorizationId",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the authorization",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorization-actions-by-authorization-id-expire-payment-link-put",
+      "description": "Expires the pending payment link with the payment provider and updates the status to Expired. Required: authorizationId.",
+      "method": "PUT",
+      "path": "/booking/v1/authorization-actions/{authorizationId}/expire-payment-link",
+      "params": [
+        {
+          "name": "authorizationId",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the authorization",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorization-actions-by-authorization-id-refresh-put",
+      "description": "Allows to top up the authorization and renew expiry date. The top-up amount is specified in the payload and needs to be greater than the original amount. If the amount specified is the same as the original one, the authorization is renewed and changes its expiry date. If the amount specified is less than the original one, the authorization is adjusted down.\u003cbr\u003eYou must have this scope: 'authorizations.manage'. Required: authorizationId, amount.",
+      "method": "PUT",
+      "path": "/booking/v1/authorization-actions/{authorizationId}/refresh",
+      "params": [
+        {
+          "name": "authorizationId",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the authorization",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-by-authorization-post",
+      "description": "Creates the authorization based on an existing pre-authorization created prior directly with the payment service provider. For the pre-authorization, please ensure to set the respective metadata in the original authorization request. The flow type has to be set to \u003ci\u003eBlockNHold\u003c/i\u003e. For more information, please refer to the documentation of \u003ca href='https://apaleo.dev/guides/pay-integration/authorizations' target='_blank'\u003ehow to do an authorization hold for future charges\u003c/a\u003e.\u003cbr\u003eYou must have this scope: 'authorizations.manage'. Required: amount, target, transactionReference. Returns the new AuthorizationCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/authorizations/by-authorization",
+      "params": [
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount",
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "Reference to the original authorization transaction",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-by-id-get",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'authorizations.read, authorizations.manage'. Required: id. Optional: expand. Returns the AuthorizationModel.",
+      "method": "GET",
+      "path": "/booking/v1/authorizations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the authorization",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response."
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-by-link-post",
+      "description": "Creates a link to a payment form that allows guests to complete the authorization. Required: amount, countryCode, expiresAt, target. Optional: description, payerEmail. Returns the new AuthorizationCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/authorizations/by-link",
+      "params": [
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount",
+          "required": true
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "location": "body",
+          "description": "The payer's country code",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Authorization description. It will be shown on the payment form of the link"
+        },
+        {
+          "name": "expiresAt",
+          "type": "string",
+          "location": "body",
+          "description": "The date that the link expires\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "payerEmail",
+          "type": "string",
+          "location": "body",
+          "description": "The email address of the payer or cardholder. It can be used to verify the identity of the payer and allow to catch a fraudulent usage of the payment account if the email address does not match the one on file at the bank"
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-by-payment-account-post",
+      "description": "Creates authorization by using a previously created payment account. Required: amount, target. Optional: accountOwner, paymentAccountId. Returns the new AuthorizationCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/authorizations/by-payment-account",
+      "params": [
+        {
+          "name": "accountOwner",
+          "type": "string",
+          "location": "body",
+          "description": "Account owner of the payment account, default is `Guest`. Will be ignored if PaymentAccountId is provided. - \u003cb\u003eDEPRECATED: AccountOwner is deprecated, use PaymentAccountId instead. This field will be removed on May 15, 2026. From this date onwards, PaymentAccountId will be a required parameter.\u003c/b\u003e"
+        },
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount",
+          "required": true
+        },
+        {
+          "name": "paymentAccountId",
+          "type": "string",
+          "location": "body",
+          "description": "Optional payment account id. If passed, it is verified that the provided payment account is available for the target. From Feb 15, 2026 onwards, PaymentAccountId will be a required parameter."
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-by-terminal-post",
+      "description": "\u003cbr\u003eYou must have this scope: 'authorizations.manage'. Required: amount, target, terminalId. Returns the new AuthorizationCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/authorizations/by-terminal",
+      "params": [
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount",
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        },
+        {
+          "name": "terminalId",
+          "type": "string",
+          "location": "body",
+          "description": "Terminal to be used for the authorization",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_authorizations-get",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'authorizations.read, authorizations.manage'. Optional: propertyIds, bookingIds, reservationIds (plus 9 more). Returns the AuthorizationListModel.",
+      "method": "GET",
+      "path": "/booking/v1/authorizations",
+      "params": [
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "bookingIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested booking ids. Returns authorizations that are related to the specified booking or booking reservations. Use in combination with the Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.TargetTypes to get authorizations related only to bookings or to reservations."
+        },
+        {
+          "name": "reservationIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested reservation ids"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by authorization status"
+        },
+        {
+          "name": "targetTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by target types"
+        },
+        {
+          "name": "dateField",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by date and time attributes of authorization. Use in combination with the Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.From and Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.To attributes. All filters will check if the date specified by the filter type is between Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.From (included) and Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.To (excluded)."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time interval. When filtering by Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.DateField, at least one of Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.From and Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.To has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time interval, must be larger than Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.From. When filtering by Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.DateField, at least one of Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.From and Apaleo.Api.Modules.Booking.Models.Authorization.AuthorizationListRequest.To has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "sort",
+          "type": "array",
+          "location": "query",
+          "description": "List of all fields that can be used to sort the results. Possible values are: created:asc, created:desc, updated:asc, updated:desc, expiresat:asc, expiresat:desc. All other values will be silently ignored."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions, remainingBalance. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_block-actions-by-id-amend-put",
+      "description": "Use this call to modify a block.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id, from, grossDailyRate, timeSlices, to. Optional: marketSegmentId.",
+      "method": "PUT",
+      "path": "/booking/v1/block-actions/{id}/amend",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block to be modified.",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "body",
+          "description": "Start date and time from which the inventory will be blocked\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "grossDailyRate",
+          "type": "object",
+          "location": "body",
+          "description": "Gross daily rate",
+          "required": true
+        },
+        {
+          "name": "marketSegmentId",
+          "type": "string",
+          "location": "body",
+          "description": "Market segment ID for this block"
+        },
+        {
+          "name": "timeSlices",
+          "type": "array",
+          "location": "body",
+          "description": "The list of time slices",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "body",
+          "description": "End date and time until which the inventory will be blocked. Cannot be more than 5 years after the start date.\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_block-actions-by-id-cancel-put",
+      "description": "Cancel a specific block which is in status 'Definite' or 'Tentative'. This changes the status to 'Canceled'.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/block-actions/{id}/cancel",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_block-actions-by-id-confirm-put",
+      "description": "Confirm a specific block which is in status 'Tentative'. This changes the status to 'Definite'.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/block-actions/{id}/confirm",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_block-actions-by-id-release-put",
+      "description": "Release a specific block which is in status 'Definite'. This changes the status to 'Tentative'.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/block-actions/{id}/release",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_block-actions-by-id-wash-put",
+      "description": "Wash a specific block which is in status 'Definite'. This releases all unpicked units.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/block-actions/{id}/wash",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-by-id-delete",
+      "description": "Use this call to delete a block. This is only possible as long as no reservation was picked up yet even if all of them are canceled\u003cbr\u003eYou must have at least one of these scopes: 'blocks.manage, reservations.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/booking/v1/blocks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the block.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-by-id-get",
+      "description": "Retrieves a block, specified by its ID.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.read, reservations.read, reservations.manage'. Required: id. Optional: expand. Returns the BlockModel.",
+      "method": "GET",
+      "path": "/booking/v1/blocks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the block to be retrieved.",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions, timeSlices. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-by-id-head",
+      "description": "Check if a block exists by id\u003cbr\u003eYou must have at least one of these scopes: 'blocks.read, reservations.read, reservations.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/booking/v1/blocks/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the block.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-count-get",
+      "description": "Returns number of blocks matching the filter criteria\u003cbr\u003eYou must have at least one of these scopes: 'blocks.read, reservations.read, reservations.manage'. Optional: groupId, propertyIds, status (plus 7 more).",
+      "method": "GET",
+      "path": "/booking/v1/blocks/$count",
+      "params": [
+        {
+          "name": "groupId",
+          "type": "string",
+          "location": "query",
+          "description": "Return blocks for the specific group"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks filtered by properties"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks filtered by statuses"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified unit groups"
+        },
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified rate plans"
+        },
+        {
+          "name": "timeSliceDefinitionIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified time slice definitions"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified unit group types"
+        },
+        {
+          "name": "timeSliceTemplate",
+          "type": "string",
+          "location": "query",
+          "description": "The time slice template, defaults to 'over night'"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range. All blocks that are overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range. All blocks that are overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-get",
+      "description": "Returns a list of all blocks, filtered by the specified parameters. If no parameters are set, returns the entire list.\u003cbr\u003eYou must have at least one of these scopes: 'blocks.read, reservations.read, reservations.manage'. Optional: groupId, propertyIds, status (plus 10 more).",
+      "method": "GET",
+      "path": "/booking/v1/blocks",
+      "params": [
+        {
+          "name": "groupId",
+          "type": "string",
+          "location": "query",
+          "description": "Return blocks for the specific group"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks filtered by properties"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks filtered by statuses"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified unit groups"
+        },
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified rate plans"
+        },
+        {
+          "name": "timeSliceDefinitionIds",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified time slice definitions"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Return blocks with any of the specified unit group types"
+        },
+        {
+          "name": "timeSliceTemplate",
+          "type": "string",
+          "location": "query",
+          "description": "The time slice template, defaults to 'over night'"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range. All blocks that are overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range. All blocks that are overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: actions, timeSlices. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_blocks-post",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'blocks.create, reservations.manage'. Required: from, grossDailyRate, groupId, ratePlanId, to. Optional: blockedUnits, corporateCode, marketSegmentId (plus 2 more). Returns the new BlockCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/blocks",
+      "params": [
+        {
+          "name": "blockedUnits",
+          "type": "int",
+          "location": "body",
+          "description": "Number of units to block for the defined time period"
+        },
+        {
+          "name": "corporateCode",
+          "type": "string",
+          "location": "body",
+          "description": "The corporate code associated with a certain special offer"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "body",
+          "description": "Start date and time from which the inventory will be blocked\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "grossDailyRate",
+          "type": "object",
+          "location": "body",
+          "description": "Gross daily rate",
+          "required": true
+        },
+        {
+          "name": "groupId",
+          "type": "string",
+          "location": "body",
+          "description": "ID of the group that reserved the block",
+          "required": true
+        },
+        {
+          "name": "marketSegmentId",
+          "type": "string",
+          "location": "body",
+          "description": "The market segment Id for this block. Must be a valid market segment ID defined at the property level. Picked-up reservations will inherit this value by default"
+        },
+        {
+          "name": "promoCode",
+          "type": "string",
+          "location": "body",
+          "description": "The promo code associated with a certain special offer"
+        },
+        {
+          "name": "ratePlanId",
+          "type": "string",
+          "location": "body",
+          "description": "The rate plan",
+          "required": true
+        },
+        {
+          "name": "timeSlices",
+          "type": "array",
+          "location": "body",
+          "description": "The list of blocked units for each time slice"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "body",
+          "description": "End date and time until which the inventory will be blocked. Cannot be more than 5 years after the start date.\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_by-id-get",
+      "description": "Retrieves a booking with all its reservations.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Required: id. Optional: expand. Returns the BookingModel.",
+      "method": "GET",
+      "path": "/booking/v1/bookings/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the booking to be retrieved.",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, unitGroup, ratePlan, services, reservations, propertyValues. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Add, replace and remove PaymentAccount - Add, replace and remove RegisteredCard - Add, replace and remove Comment - Add, replace and remove BookerComment - Copy PaymentAccount, Comment and BookerComment from the booking to any reservation, or the other way around - Replace Booker\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/booking/v1/bookings/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the booking to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_by-id-reservations-force-post",
+      "description": "Creates new reservations and adds them to an existing booking taking a list of reservations as input\u003cbr\u003eYou must have at least one of these scopes: 'reservations.force-create, reservations.force-manage'. Required: id, reservations. Optional: transactionReference. Returns the new ReservationsCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/bookings/{id}/reservations/$force",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the booking the reservations should be attached to.",
+          "required": true
+        },
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "List of reservations to add to the existing booking",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "The reference of a payment transaction."
+        }
+      ]
+    },
+    {
+      "name": "booking_by-id-reservations-post",
+      "description": "Creates new reservations and adds them to an existing booking taking a list of reservations as input\u003cbr\u003eYou must have at least one of these scopes: 'reservations.create, reservations.manage'. Required: id, reservations. Optional: transactionReference. Returns the new ReservationsCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/bookings/{id}/reservations",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the booking the reservations should be attached to.",
+          "required": true
+        },
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "List of reservations to add to the existing booking",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "The reference of a payment transaction."
+        }
+      ]
+    },
+    {
+      "name": "booking_force-post",
+      "description": "Creates a booking taking a list of reservations as input.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.force-create, reservations.force-manage'. Required: booker, reservations. Optional: bookerComment, comment, paymentAccount (plus 2 more). Returns the new BookingCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/bookings/$force",
+      "params": [
+        {
+          "name": "booker",
+          "type": "object",
+          "location": "body",
+          "description": "Booker",
+          "required": true
+        },
+        {
+          "name": "bookerComment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comments by the booker"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comments"
+        },
+        {
+          "name": "paymentAccount",
+          "type": "object",
+          "location": "body",
+          "description": "Payment account"
+        },
+        {
+          "name": "registeredCard",
+          "type": "object",
+          "location": "body",
+          "description": "Use registered card when you need to show details about a card you intend to add to the..."
+        },
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "List of reservations to create",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "The reference of a payment transaction."
+        }
+      ]
+    },
+    {
+      "name": "booking_get",
+      "description": "Returns a list of all bookings, filtered by the specified parameters. If no parameters are set, returns the entire list.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Optional: reservationId, groupId, channelCode (plus 5 more).",
+      "method": "GET",
+      "path": "/booking/v1/bookings",
+      "params": [
+        {
+          "name": "reservationId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by reservation id. The result set will contain all bookings having reservations with the specified id"
+        },
+        {
+          "name": "groupId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by group id. The result set will contain all bookings having groups with the specified id"
+        },
+        {
+          "name": "channelCode",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by the channel code. The resul set will contain all bookings having reservations with the specified channel code"
+        },
+        {
+          "name": "externalCode",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by the external code. The result set will contain all bookings having reservations with external code starting with provided value"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all bookings for the provided free text. Currently it only looks up if either the lastname, firstname, email or company name of the booker contains one of the provided values"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: property, unitGroup, ratePlan, services, reservations. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-by-id-delete",
+      "description": "Use this call to delete a group booking. This is only possible as long as no blocks exist that are linked to this group booking\u003cbr\u003eYou must have at least one of these scopes: 'groups.manage, reservations.manage'. Required: id. Destructive.",
+      "method": "DELETE",
+      "path": "/booking/v1/groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the group booking to be deleted.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-by-id-get",
+      "description": "Retrieves a specific group booking with all its related blocks\u003cbr\u003eYou must have at least one of these scopes: 'groups.read, reservations.read, reservations.manage'. Required: id. Optional: expand. Returns the GroupModel.",
+      "method": "GET",
+      "path": "/booking/v1/groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the group booking to be retrieved.",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: blocks, actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-by-id-head",
+      "description": "Check if a group booking exists by id\u003cbr\u003eYou must have at least one of these scopes: 'groups.read, reservations.read, reservations.manage'. Required: id.",
+      "method": "HEAD",
+      "path": "/booking/v1/groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the group booking to be checked for existence.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Add and replace Name - Add, replace and remove Comment - Add, replace and remove BookerComment - Add, replace and remove PaymentAccount - Add, replace and remove PropertyIds - Replace Booker\u003cbr\u003eYou must have at least one of these scopes: 'groups.manage, reservations.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/booking/v1/groups/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the group booking to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-by-id-reservations-post",
+      "description": "Creates new reservations and adds them to an existing group booking taking a list of reservations as input\u003cbr\u003eYou must have at least one of these scopes: 'groups.manage, reservations.manage'. Required: id, reservations. Returns the new ReservationsCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/groups/{id}/reservations",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the group booking the reservations should be attached to.",
+          "required": true
+        },
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "List of reservations to pick up to the existing group booking",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-count-get",
+      "description": "Returns number of group bookings matching the filter criteria\u003cbr\u003eYou must have at least one of these scopes: 'groups.read, reservations.read, reservations.manage'. Optional: textSearch, propertyIds, from (plus 1 more).",
+      "method": "GET",
+      "path": "/booking/v1/groups/$count",
+      "params": [
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all group bookings for the provided free text. Currently it only looks up if either the group name, lastname, firstname, email or company name of the booker contains one of the provided values"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range. All groups that have blocks overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range. All groups that have blocks overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-get",
+      "description": "Returns a list of all group bookings, filtered by the specified parameters. If no parameters are set, returns the entire list\u003cbr\u003eYou must have at least one of these scopes: 'groups.read, reservations.read, reservations.manage'. Optional: textSearch, propertyIds, from (plus 4 more).",
+      "method": "GET",
+      "path": "/booking/v1/groups",
+      "params": [
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "This will filter all group bookings for the provided free text. Currently it only looks up if either the group name, lastname, firstname, email or company name of the booker contains one of the provided values"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time range. All groups that have blocks overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time range. All groups that have blocks overlapping with the interval specified by from and to will be returned\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: blocks, actions. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_groups-post",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'groups.create, reservations.manage'. Required: booker, name, propertyIds. Optional: bookerComment, comment, paymentAccount (plus 1 more). Returns the new GroupCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/groups",
+      "params": [
+        {
+          "name": "booker",
+          "type": "object",
+          "location": "body",
+          "description": "Booker",
+          "required": true
+        },
+        {
+          "name": "bookerComment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comment by the booker"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comments"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "location": "body",
+          "description": "Name of the group",
+          "required": true
+        },
+        {
+          "name": "paymentAccount",
+          "type": "object",
+          "location": "body",
+          "description": "Payment account"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "body",
+          "description": "List of property ids the group booking belongs to",
+          "required": true
+        },
+        {
+          "name": "registeredCard",
+          "type": "object",
+          "location": "body",
+          "description": "Use registered card when you need to show details about a card you intend to add to the..."
+        }
+      ]
+    },
+    {
+      "name": "booking_offer-index-get",
+      "description": "Calculates and returns offers per time slice for a specific rate plan, arrival and departure date.\u003cbr\u003eYou must have at least one of these scopes: 'offer-index.read, offers.read'. Required: ratePlanId, from, to, channelCode. Optional: pageNumber (default: 1), pageSize (default: 500).",
+      "method": "GET",
+      "path": "/booking/v1/offer-index",
+      "params": [
+        {
+          "name": "ratePlanId",
+          "type": "string",
+          "location": "query",
+          "description": "Rate plan id",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "Channel code",
+          "required": true
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        }
+      ]
+    },
+    {
+      "name": "booking_offers-get",
+      "description": "Calculates and returns available offers for a specific property, arrival and departure date.\u003cbr\u003eYou must have at least one of these scopes: 'offers.read, reservations.manage'. Required: propertyId, arrival, departure, adults. Optional: timeSliceTemplate, timeSliceDefinitionIds, unitGroupIds (plus 6 more).",
+      "method": "GET",
+      "path": "/booking/v1/offers",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "query",
+          "description": "The property ID",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time...",
+          "required": true
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of departure.",
+          "required": true
+        },
+        {
+          "name": "timeSliceTemplate",
+          "type": "string",
+          "location": "query",
+          "description": "The time slice template used to filter the rate plans, defaults to 'over night'"
+        },
+        {
+          "name": "timeSliceDefinitionIds",
+          "type": "array",
+          "location": "query",
+          "description": "Time slice definition IDs, used to filter rate plans"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Unit group IDs, used to filter rate plans"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Unit group types, used to filter rate plans"
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "Channel code, used to filter the rate plans"
+        },
+        {
+          "name": "promoCode",
+          "type": "string",
+          "location": "query",
+          "description": "The promo code associated with a certain special offer"
+        },
+        {
+          "name": "corporateCode",
+          "type": "string",
+          "location": "query",
+          "description": "The code associated with a corporate rate"
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "query",
+          "description": "The number of adults you want offers for",
+          "required": true
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "query",
+          "description": "The ages of the children you want offers for"
+        },
+        {
+          "name": "includeUnavailable",
+          "type": "bool",
+          "location": "query",
+          "description": "Return also offers that are currently not publicly bookable as restrictions are violated."
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-account-actions-by-payment-account-id-cancel-put",
+      "description": "\u003cbr\u003eYou must have this scope: 'payment-accounts.manage'. Required: paymentAccountId.",
+      "method": "PUT",
+      "path": "/booking/v1/payment-account-actions/{paymentAccountId}/cancel",
+      "params": [
+        {
+          "name": "paymentAccountId",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the payment account to cancel",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-account-actions-by-payment-account-id-expire-payment-link-put",
+      "description": "Expires the pending payment link with the payment provider and updates the status to Expired. Required: paymentAccountId.",
+      "method": "PUT",
+      "path": "/booking/v1/payment-account-actions/{paymentAccountId}/expire-payment-link",
+      "params": [
+        {
+          "name": "paymentAccountId",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the payment account with the payment link to expire",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-by-authorization-post",
+      "description": "Creates payment account based on an existing authorization created prior externally with the Payment Service Provider. Required: target, transactionReference. Returns the new PaymentAccountCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/payment-accounts/by-authorization",
+      "params": [
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "Reference to the original authorization transaction",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-by-id-get",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'payment-accounts.read, payment-accounts.manage'. Required: id. Optional: expand. Returns the PaymentAccountV2Model.",
+      "method": "GET",
+      "path": "/booking/v1/payment-accounts/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The identifier of the payment account",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response."
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-by-link-post",
+      "description": "Creates a link to a payment form that allows guests to complete the payment account. Required: countryCode, expiresAt, propertyId, target. Optional: description, payerEmail. Returns the new PaymentAccountCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/payment-accounts/by-link",
+      "params": [
+        {
+          "name": "countryCode",
+          "type": "string",
+          "location": "body",
+          "description": "The payer's country code",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "location": "body",
+          "description": "Payment account description. It will be shown on the payment form of the link"
+        },
+        {
+          "name": "expiresAt",
+          "type": "string",
+          "location": "body",
+          "description": "The date that the link expires\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e",
+          "required": true
+        },
+        {
+          "name": "payerEmail",
+          "type": "string",
+          "location": "body",
+          "description": "The email address of the payer or cardholder. It can be used to verify the identity of the payer and allow to catch a fraudulent usage of the payment account if the email address does not match the one on file at the bank"
+        },
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property which configuration (e.g. currency) is used to create payment account. For reservation payment accounts should match the reservation property.",
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-by-stored-payment-method-post",
+      "description": "Creates payment account based on an existing authorization created prior externally with the Payment Service Provider. Required: payerReference, storedPaymentMethodId, target. Optional: isVirtual. Returns the new PaymentAccountCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/payment-accounts/by-stored-payment-method",
+      "params": [
+        {
+          "name": "isVirtual",
+          "type": "bool",
+          "location": "body",
+          "description": "Indicates if the payment account is a virtual credit card"
+        },
+        {
+          "name": "payerReference",
+          "type": "string",
+          "location": "body",
+          "description": "Reference to uniquely identify the payer",
+          "required": true
+        },
+        {
+          "name": "storedPaymentMethodId",
+          "type": "string",
+          "location": "body",
+          "description": "Reference to uniquely identify the stored recurring authorization, or LATEST to use the latest stored payment method for the given payerReference",
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-by-terminal-post",
+      "description": "\u003cbr\u003eYou must have this scope: 'payment-accounts.manage'. Required: propertyId, target, terminalId. Returns the new PaymentAccountCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/payment-accounts/by-terminal",
+      "params": [
+        {
+          "name": "propertyId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the property which configuration (e.g. currency) is used to create payment account. For reservation payment accounts should match the reservation property.",
+          "required": true
+        },
+        {
+          "name": "target",
+          "type": "object",
+          "location": "body",
+          "description": "Target",
+          "required": true
+        },
+        {
+          "name": "terminalId",
+          "type": "string",
+          "location": "body",
+          "description": "Terminal to be used for the payment account",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_payment-accounts-get",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'payment-accounts.read, payment-accounts.manage'. Optional: paymentAccountIds, propertyIds, bookingIds (plus 12 more). Returns the PaymentAccountV2ListModel.",
+      "method": "GET",
+      "path": "/booking/v1/payment-accounts",
+      "params": [
+        {
+          "name": "paymentAccountIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested payment account Ids"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "bookingIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested booking ids. Returns payment accounts that are related to the specified booking or booking reservations. Use in combination with the Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.TargetTypes to get payment accounts related only to bookings or to reservations."
+        },
+        {
+          "name": "reservationIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested reservation ids"
+        },
+        {
+          "name": "payerInteractions",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by payment account payer interactions"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by payment account status"
+        },
+        {
+          "name": "targetTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by target types"
+        },
+        {
+          "name": "dateField",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by date and time attributes of payment account. Use in combination with the Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.From and Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.To attributes. All filters will check if the date specified by the filter type is between Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.From (included) and Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.To (excluded)."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time interval. When filtering by Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.DateField, at least one of Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.From and Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.To has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time interval, must be larger than Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.From. When filtering by Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.DateField, at least one of Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.From and Apaleo.Api.Modules.Booking.Models.PaymentAccountV2.PaymentAccountV2ListRequest.To has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "paymentLinkUrls",
+          "type": "array",
+          "location": "query",
+          "description": "Filter by payment link urls"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "sort",
+          "type": "array",
+          "location": "query",
+          "description": "List of all fields that can be used to sort the results. Possible values are: created:asc, created:desc, updated:asc, updated:desc, expiresat:asc, expiresat:desc. All other values will be silently ignored."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response."
+        }
+      ]
+    },
+    {
+      "name": "booking_post",
+      "description": "Creates a booking taking a list of reservations as input.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.create, reservations.manage'. Required: booker, reservations. Optional: bookerComment, comment, paymentAccount (plus 2 more). Returns the new BookingCreatedModel.",
+      "method": "POST",
+      "path": "/booking/v1/bookings",
+      "params": [
+        {
+          "name": "booker",
+          "type": "object",
+          "location": "body",
+          "description": "Booker",
+          "required": true
+        },
+        {
+          "name": "bookerComment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comments by the booker"
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "location": "body",
+          "description": "Additional information and comments"
+        },
+        {
+          "name": "paymentAccount",
+          "type": "object",
+          "location": "body",
+          "description": "Payment account"
+        },
+        {
+          "name": "registeredCard",
+          "type": "object",
+          "location": "body",
+          "description": "Use registered card when you need to show details about a card you intend to add to the..."
+        },
+        {
+          "name": "reservations",
+          "type": "array",
+          "location": "body",
+          "description": "List of reservations to create",
+          "required": true
+        },
+        {
+          "name": "transactionReference",
+          "type": "string",
+          "location": "body",
+          "description": "The reference of a payment transaction."
+        }
+      ]
+    },
+    {
+      "name": "booking_rate-plan-offers-get",
+      "description": "Calculates and returns available offers for a specific rate plan, arrival and departure date.\u003cbr\u003eYou must have at least one of these scopes: 'offers.read, reservations.manage'. Required: ratePlanId, arrival, departure, adults. Optional: channelCode, childrenAges, includeUnavailable (plus 1 more).",
+      "method": "GET",
+      "path": "/booking/v1/rate-plan-offers",
+      "params": [
+        {
+          "name": "ratePlanId",
+          "type": "string",
+          "location": "query",
+          "description": "The rate plan ID",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time...",
+          "required": true
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of departure.",
+          "required": true
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "The channel code"
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "query",
+          "description": "The number of adults you want offers for",
+          "required": true
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "query",
+          "description": "The ages of the children you want offers for"
+        },
+        {
+          "name": "includeUnavailable",
+          "type": "bool",
+          "location": "query",
+          "description": "Return also offers that are currently not publicly bookable as restrictions are violated."
+        },
+        {
+          "name": "overridePrices",
+          "type": "array",
+          "location": "query",
+          "description": "Desired prices for each timeslice"
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-add-city-tax-put",
+      "description": "Use this if you want to add the city tax to a reservation.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/add-city-tax",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-amend-force-put",
+      "description": "Modifies the stay-related data of a reservation. If a reservation is 'Confirmed', you can change all fields. If a reservation is 'InHouse', only changes to future time slices are possible. Changes to reservations that are in the status 'CheckedOut' or 'Canceled' are not possible at all. Regardless of requote value, the prices for time slices will be re-quoted based on current prices - rate plan changes - reservation is part of a block. The current rates of the block will be applied.\u003cbr\u003eYou must have this scope: 'reservations.force-manage'. Required: id, adults, arrival, departure, timeSlices. Optional: childrenAges, requote.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/amend/$force",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be modified",
+          "required": true
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "body",
+          "description": "Number of adults",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time...",
+          "required": true
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "body",
+          "description": "Ages of the children"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Date and optional time of departure.",
+          "required": true
+        },
+        {
+          "name": "requote",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether the prices for time slices with no change to the rate plan should be re-quoted based on current prices, or if only additions like change of number of adults should be calculated. If a reservation is part of a block, the time slices prices will always be re-quoted to the current price of the block. Defaults to 'false'."
+        },
+        {
+          "name": "timeSlices",
+          "type": "array",
+          "location": "body",
+          "description": "The list of time slices",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-amend-put",
+      "description": "Modifies the stay-related data of a reservation. If a reservation is 'Confirmed', you can change all fields. If a reservation is 'InHouse', only changes to future time slices are possible. Changes to reservations that are in the status 'CheckedOut' or 'Canceled' are not possible at all. Regardless of requote value, the prices for time slices will be re-quoted based on current prices - rate plan changes - reservation is part of a block. The current rates of the block will be applied.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id, adults, arrival, departure, timeSlices. Optional: childrenAges, requote.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/amend",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be modified",
+          "required": true
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "body",
+          "description": "Number of adults",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "body",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time...",
+          "required": true
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "body",
+          "description": "Ages of the children"
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "body",
+          "description": "Date and optional time of departure.",
+          "required": true
+        },
+        {
+          "name": "requote",
+          "type": "bool",
+          "location": "body",
+          "description": "Whether the prices for time slices with no change to the rate plan should be re-quoted based on current prices, or if only additions like change of number of adults should be calculated. If a reservation is part of a block, the time slices prices will always be re-quoted to the current price of the block. Defaults to 'false'."
+        },
+        {
+          "name": "timeSlices",
+          "type": "array",
+          "location": "body",
+          "description": "The list of time slices",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-assign-unit-by-unit-id-put",
+      "description": "Assigns a specific unit to a reservation which is in state 'Confirmed' or 'InHouse'. If the unit is not available, the call will return an error, and no unit will be assigned.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.assign-unit, reservations.manage'. Required: id, unitId. Optional: from, to, lockUnit. Returns the updated AssignedUnitModel.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/assign-unit/{unitId}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation the unit should be assigned to.",
+          "required": true
+        },
+        {
+          "name": "unitId",
+          "type": "string",
+          "location": "path",
+          "description": "The id of the unit to be assigned.",
+          "required": true
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start date and optional time for the unit assignment. If not specified, the reservation's arrival will be used.\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end date and optional time for the unit assignment. If not specified, the reservation's departure will be used.\u003cbr /\u003eSpecify either a pure date or a date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "lockUnit",
+          "type": "bool",
+          "location": "query",
+          "description": "Whether to lock the unit for the duration of the reservation. If not specified, the unit will not be locked."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-assign-unit-put",
+      "description": "Assigns one of the available units to a reservation which is in state 'Confirmed' or 'InHouse'.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.assign-unit, reservations.manage'. Required: id. Optional: unitConditions. Returns the updated AutoAssignedUnitListModel.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/assign-unit",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation a unit should be assigned to.",
+          "required": true
+        },
+        {
+          "name": "unitConditions",
+          "type": "array",
+          "location": "query",
+          "description": "The optional unit conditions for unit that you want to auto assign for."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-book-service-force-put",
+      "description": "Use this to book a service for a specific reservation. Please note that when dates are specified, all desired dates must be specified or they will be removed if not posted to the folio.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id, serviceId. Optional: amount, count, dates.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/book-service/$force",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "location": "body",
+          "description": "The number of services to book for each service date. It defaults to the service offer count when not specified."
+        },
+        {
+          "name": "dates",
+          "type": "array",
+          "location": "body",
+          "description": "The optional dates you want to book the service for; if not specified the default service pattern will be used (e.g. whole stay)."
+        },
+        {
+          "name": "serviceId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the service you want to book",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-book-service-put",
+      "description": "Use this to book a service for a specific reservation. Please note that when dates are specified, all desired dates must be specified or they will be removed if not posted to the folio.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id, serviceId. Optional: amount, count, dates.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/book-service",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        },
+        {
+          "name": "amount",
+          "type": "object",
+          "location": "body",
+          "description": "Amount"
+        },
+        {
+          "name": "count",
+          "type": "int",
+          "location": "body",
+          "description": "The number of services to book for each service date. It defaults to the service offer count when not specified."
+        },
+        {
+          "name": "dates",
+          "type": "array",
+          "location": "body",
+          "description": "The optional dates you want to book the service for; if not specified the default service pattern will be used (e.g. whole stay)."
+        },
+        {
+          "name": "serviceId",
+          "type": "string",
+          "location": "body",
+          "description": "The id of the service you want to book",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-cancel-put",
+      "description": "Cancel a specific reservation which is in status 'Confirmed' and where the arrival time is in the future. This changes the status to 'Canceled', and sets the cancellation date and time.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/cancel",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-checkin-put",
+      "description": "Check in a specific reservation which is in status 'Confirmed', and has a unit assigned. This changes the status to 'InHouse', and sets the check-in date and time.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id. Optional: withCityTax.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/checkin",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be processed.",
+          "required": true
+        },
+        {
+          "name": "withCityTax",
+          "type": "bool",
+          "location": "query",
+          "description": "Define if city tax should be added for this reservation or not. The default is 'true'."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-checkout-put",
+      "description": "Check out a specific reservation which is in status 'InHouse'. This changes the status to 'CheckedOut', and sets the check-out date and time. All open charges on the folio will be posted. Check-out is only possible, if the departure date is not later than tomorrow. Otherwise, first amend the reservation and shorten the stay.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/checkout",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-lock-unit-put",
+      "description": "Locks the currently assigned unit(s) for a reservation, preventing any reassignment or unassignment operations. Only reservations in 'Confirmed' or 'InHouse' status can be locked. At least one unit must be assigned to the reservation before locking.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/lock-unit",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-noshow-put",
+      "description": "Set a specific reservation to No-show which is in status 'Confirmed' and where the arrival date is in the past. This changes the status to 'NoShow', and sets the no-show date and time.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/noshow",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation that should be processed.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-remove-city-tax-put",
+      "description": "Use this is you want to remove the city tax from a reservation before the stay.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/remove-city-tax",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-revert-checkin-put",
+      "description": "\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/revert-checkin",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "The ID of the reservation to reverse the check-in for.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-unassign-units-put",
+      "description": "Unassigns units for all time slices of the given reservation. If no units are assigned for the reservation nothing will happen. It will fail for reservations in status 'CheckedOut'.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.assign-unit, reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/unassign-units",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation the unit should be unassigned for.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservation-actions-by-id-unlock-unit-put",
+      "description": "Unlocks the currently assigned unit(s) for a reservation that were previously locked, allowing reassignment or unassignment operations. The unit assignment must currently be in a locked state.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id.",
+      "method": "PUT",
+      "path": "/booking/v1/reservation-actions/{id}/unlock-unit",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-get",
+      "description": "Retrieves a reservation, specified by its ID.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Required: id. Optional: expand. Returns the ReservationModel.",
+      "method": "GET",
+      "path": "/booking/v1/reservations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation to be retrieved.",
+          "required": true
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: timeSlices, services, booker, actions, company, assignedUnits. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-offers-get",
+      "description": "Calculates and returns offers for amending a specific reservation.\u003cbr\u003eYou must have at least one of these scopes: 'offers.read, reservations.manage'. Required: id. Optional: arrival, departure, adults (plus 6 more).",
+      "method": "GET",
+      "path": "/booking/v1/reservations/{id}/offers",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation to be amended.",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time..."
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of departure."
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "query",
+          "description": "Number of adults"
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "query",
+          "description": "Ages of children"
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "The channel code used to filter the rate plans"
+        },
+        {
+          "name": "promoCode",
+          "type": "string",
+          "location": "query",
+          "description": "The promo code associated with a certain special offer, like corporate rate"
+        },
+        {
+          "name": "requote",
+          "type": "bool",
+          "location": "query",
+          "description": "Whether the offers should be re-quoted based on current prices, or only additions like change of number of adults should be calculated. Defaults to 'false'"
+        },
+        {
+          "name": "includeUnavailable",
+          "type": "bool",
+          "location": "query",
+          "description": "Return also offers that are currently not publicly bookable as restrictions are violated."
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "The list of unit groups used to filter the offers."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-patch",
+      "description": "Here is the list of operations that are currently allowed: - Add, replace and remove Comment - Add, replace and remove GuestComment - Add, replace and remove PaymentAccount - Add, replace and remove RegisteredCard - Add, replace and remove TravelPurpose - Add, replace and remove AdditionalGuests - Add a company (using company/Id, and only if not already set) - Add, replace and remove Commission - Replace PrimaryGuest - Remove ValidationMessages - Add, replace and remove MarketSegment - Replace IsOpenForCharges - Replace IsPreCheckedIn\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id. Partial update.",
+      "method": "PATCH",
+      "path": "/booking/v1/reservations/{id}",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation to be modified.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-service-offers-get",
+      "description": "Calculates and returns service offers for a specific reservation.\u003cbr\u003eYou must have at least one of these scopes: 'offers.read, reservations.manage'. Required: id. Optional: channelCode, onlyDefaultDates, includeUnavailable.",
+      "method": "GET",
+      "path": "/booking/v1/reservations/{id}/service-offers",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "The channel code used to filter the services"
+        },
+        {
+          "name": "onlyDefaultDates",
+          "type": "bool",
+          "location": "query",
+          "description": "Depending on the postNextDay setting of a service it will by default be posted before or after midnight. Breakfast is usually delivered on the next morning, so all the dates from the day after arrival to the departure day are default dates and will have this flag set to true. For services like a dinner it is the other way around. With this query parameter, you can also ask for the dates, that usually the service will not be booked. It defaults to true."
+        },
+        {
+          "name": "includeUnavailable",
+          "type": "bool",
+          "location": "query",
+          "description": "Return also offers that are currently not publicly bookable as restrictions are violated."
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-services-delete",
+      "description": "Removes a service from a reservation. The service will not be removed if it is mandatory, already posted or if the service date is in the past.\u003cbr\u003eYou must have this scope: 'reservations.manage'. Required: id, serviceId. Destructive.",
+      "method": "DELETE",
+      "path": "/booking/v1/reservations/{id}/services",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        },
+        {
+          "name": "serviceId",
+          "type": "string",
+          "location": "query",
+          "description": "The id of the service to delete",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-by-id-services-get",
+      "description": "Returns the services booked for a specific reservation.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Required: id.",
+      "method": "GET",
+      "path": "/booking/v1/reservations/{id}/services",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "location": "path",
+          "description": "Id of the reservation.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-count-get",
+      "description": "If no parameters are set, returns the total count of reservations.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Optional: bookingId, propertyIds, ratePlanIds (plus 19 more).",
+      "method": "GET",
+      "path": "/booking/v1/reservations/$count",
+      "params": [
+        {
+          "name": "bookingId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by booking id"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested rate plans"
+        },
+        {
+          "name": "companyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested companies"
+        },
+        {
+          "name": "unitIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by assigned units"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested unit groups"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested unit group types"
+        },
+        {
+          "name": "blockIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested blocks"
+        },
+        {
+          "name": "marketSegmentIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested market segments"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by reservation status"
+        },
+        {
+          "name": "dateFilter",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by date and time attributes of reservation. Use in combination with the 'To' and 'From' attributes. All filters will check if the date specified by the filter type is between from (included) and to (excluded). The exception being filtering for 'stay', which will return all reservations that are overlapping with the interval specified by from and to."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time interval. When filtering by date, at least one of 'from' and 'to' has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time interval, must be larger than 'from'. When filtering by date, at least one of 'from' and 'to' has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "channelCode",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by the channel code"
+        },
+        {
+          "name": "sources",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by source"
+        },
+        {
+          "name": "validationMessageCategory",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by validation message category"
+        },
+        {
+          "name": "externalCode",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by the external code. The result set will contain all reservations that have an external code starting with the provided value"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "Filters reservations by searching for the provided text across multiple fields. The search is case-insensitive and includes: - Booker information (first name, last name, email, company name) - Primary guest information (first name, last name, email, company name) - Additional guest information (first name, last name, email, company name) - Reservation details (external code, external references, reservation ID) - Unit name"
+        },
+        {
+          "name": "balanceFilter",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter reservations based on their balance.\u003cbr /\u003eYou can provide an array of string expressions which all need to apply.\u003cbr /\u003eEach expression has the form of 'OPERATION_VALUE' where VALUE needs to be of the valid format of the property type and OPERATION can be:\u003cbr /\u003e'eq' for equals\u003cbr /\u003e'neq' for not equals\u003cbr /\u003e'lt' for less than\u003cbr /\u003e'gt' for greater than\u003cbr /\u003e'lte' for less than or equals\u003cbr /\u003e'gte' for greater than or equals\u003cbr /\u003eFor instance\u003cbr /\u003e'eq_5' would mean the value should equal 5\u003cbr /\u003e'lte_7' would mean the value should be less than or equal to 7"
+        },
+        {
+          "name": "allFoliosHaveInvoice",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to `true`, returns only reservations, in which all folios are closed and have an invoice. If set to `false`, returns only reservations, in which some of the folios are open or don't have an invoice"
+        },
+        {
+          "name": "isPreCheckedIn",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to `true`, returns only the reservations marked as pre-checked-in. If set to `false`, returns only the reservations not marked as pre-checked-in."
+        },
+        {
+          "name": "externalReferences",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter all reservation where the provided external references have an exact match on at least one of the properties in Apaleo.Api.Modules.Booking.Models.Reservation.ExternalReferencesModel"
+        }
+      ]
+    },
+    {
+      "name": "booking_reservations-get",
+      "description": "Returns a list of all reservations, filtered by the specified parameters. If no parameters are set, returns the entire list.\u003cbr\u003eYou must have at least one of these scopes: 'reservations.read, reservations.manage'. Optional: bookingId, propertyIds, ratePlanIds (plus 23 more).",
+      "method": "GET",
+      "path": "/booking/v1/reservations",
+      "params": [
+        {
+          "name": "bookingId",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by booking id"
+        },
+        {
+          "name": "propertyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested properties"
+        },
+        {
+          "name": "ratePlanIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested rate plans"
+        },
+        {
+          "name": "companyIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested companies"
+        },
+        {
+          "name": "unitIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by assigned units"
+        },
+        {
+          "name": "unitGroupIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested unit groups"
+        },
+        {
+          "name": "unitGroupTypes",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested unit group types"
+        },
+        {
+          "name": "blockIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested blocks"
+        },
+        {
+          "name": "marketSegmentIds",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by requested market segments"
+        },
+        {
+          "name": "status",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by reservation status"
+        },
+        {
+          "name": "dateFilter",
+          "type": "string",
+          "location": "query",
+          "description": "Filter by date and time attributes of reservation. Use in combination with the 'To' and 'From' attributes. All filters will check if the date specified by the filter type is between from (included) and to (excluded). The exception being filtering for 'stay', which will return all reservations that are overlapping with the interval specified by from and to."
+        },
+        {
+          "name": "from",
+          "type": "string",
+          "location": "query",
+          "description": "The start of the time interval. When filtering by date, at least one of 'from' and 'to' has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "to",
+          "type": "string",
+          "location": "query",
+          "description": "The end of the time interval, must be larger than 'from'. When filtering by date, at least one of 'from' and 'to' has to be specified\u003cbr /\u003eA date and time (without fractional second part) in UTC or with UTC offset as defined in \u003ca href='https://en.wikipedia.org/wiki/ISO_8601'\u003eISO8601:2004\u003c/a\u003e"
+        },
+        {
+          "name": "channelCode",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by the channel code"
+        },
+        {
+          "name": "sources",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by source"
+        },
+        {
+          "name": "validationMessageCategory",
+          "type": "array",
+          "location": "query",
+          "description": "Filter result by validation message category"
+        },
+        {
+          "name": "externalCode",
+          "type": "string",
+          "location": "query",
+          "description": "Filter result by the external code. The result set will contain all reservations that have an external code starting with the provided value"
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "Filters reservations by searching for the provided text across multiple fields. The search is case-insensitive and includes: - Booker information (first name, last name, email, company name) - Primary guest information (first name, last name, email, company name) - Additional guest information (first name, last name, email, company name) - Reservation details (external code, external references, reservation ID) - Unit name"
+        },
+        {
+          "name": "balanceFilter",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter reservations based on their balance.\u003cbr /\u003eYou can provide an array of string expressions which all need to apply.\u003cbr /\u003eEach expression has the form of 'OPERATION_VALUE' where VALUE needs to be of the valid format of the property type and OPERATION can be:\u003cbr /\u003e'eq' for equals\u003cbr /\u003e'neq' for not equals\u003cbr /\u003e'lt' for less than\u003cbr /\u003e'gt' for greater than\u003cbr /\u003e'lte' for less than or equals\u003cbr /\u003e'gte' for greater than or equals\u003cbr /\u003eFor instance\u003cbr /\u003e'eq_5' would mean the value should equal 5\u003cbr /\u003e'lte_7' would mean the value should be less than or equal to 7"
+        },
+        {
+          "name": "allFoliosHaveInvoice",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to `true`, returns only reservations, in which all folios are closed and have an invoice. If set to `false`, returns only reservations, in which some of the folios are open or don't have an invoice"
+        },
+        {
+          "name": "isPreCheckedIn",
+          "type": "bool",
+          "location": "query",
+          "description": "If set to `true`, returns only the reservations marked as pre-checked-in. If set to `false`, returns only the reservations not marked as pre-checked-in."
+        },
+        {
+          "name": "externalReferences",
+          "type": "array",
+          "location": "query",
+          "description": "This will filter all reservation where the provided external references have an exact match on at least one of the properties in Apaleo.Api.Modules.Booking.Models.Reservation.ExternalReferencesModel"
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "sort",
+          "type": "array",
+          "location": "query",
+          "description": "List of all fields that can be used to sort the results. Possible values are: arrival:asc, arrival:desc, departure:asc, departure:desc, created:asc, created:desc, updated:asc, updated:desc, balance:asc, balance:desc, id:asc, id:desc, firstname:asc, firstname:desc, lastname:asc, lastname:desc, unitname:asc, unitname:desc. All other values will be silently ignored."
+        },
+        {
+          "name": "expand",
+          "type": "array",
+          "location": "query",
+          "description": "List of all embedded resources that should be expanded in the response. Possible values are: booker, actions, timeSlices, services, assignedUnits, company. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_service-offers-get",
+      "description": "\u003cbr\u003eYou must have at least one of these scopes: 'offers.read, reservations.manage'. Required: ratePlanId, arrival, departure, adults. Optional: channelCode, childrenAges, onlyDefaultDates (plus 1 more). Returns the ServiceOffersModel.",
+      "method": "GET",
+      "path": "/booking/v1/service-offers",
+      "params": [
+        {
+          "name": "ratePlanId",
+          "type": "string",
+          "location": "query",
+          "description": "The rate plan ID",
+          "required": true
+        },
+        {
+          "name": "arrival",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of arrival\u003cbr /\u003eSpecify either a pure date or a date and time...",
+          "required": true
+        },
+        {
+          "name": "departure",
+          "type": "string",
+          "location": "query",
+          "description": "Date and optional time of departure.",
+          "required": true
+        },
+        {
+          "name": "channelCode",
+          "type": "string",
+          "location": "query",
+          "description": "The channel code used to filter the services"
+        },
+        {
+          "name": "adults",
+          "type": "int",
+          "location": "query",
+          "description": "The number of adults you want offers for",
+          "required": true
+        },
+        {
+          "name": "childrenAges",
+          "type": "array",
+          "location": "query",
+          "description": "The ages of the children you want offers for"
+        },
+        {
+          "name": "onlyDefaultDates",
+          "type": "bool",
+          "location": "query",
+          "description": "Depending on the postNextDay setting of a service it will be posted before or after midnight. Breakfast is usually delivered on the next morning, having 'postNextDay' set to true. Its 'default dates' are from the day after arrival until the departure day. For services like dinner 'postNextDay' is false, and default dates are day of arrival until one day before departure. With this query parameter set to 'false', you can also ask for dates outside of those default dates. It defaults to true."
+        },
+        {
+          "name": "includeUnavailable",
+          "type": "bool",
+          "location": "query",
+          "description": "Return also offers that are currently not publicly bookable as restrictions are violated."
+        }
+      ]
+    },
+    {
+      "name": "booking_types-by-type-allowed-values-get",
+      "description": "Returns a list of values that a field of the specified type can take in the specified country. Required: type (default: Gender), countryCode. Optional: textSearch, pageNumber (default: 1), pageSize (default: 500) (plus 1 more).",
+      "method": "GET",
+      "path": "/booking/v1/types/{type}/allowed-values",
+      "params": [
+        {
+          "name": "type",
+          "type": "string",
+          "location": "path",
+          "description": "The type to provide allowed values for"
+        },
+        {
+          "name": "countryCode",
+          "type": "string",
+          "location": "query",
+          "description": "The code of the country in which the property is located in ISO 3166-1 alpha-2 format.",
+          "required": true
+        },
+        {
+          "name": "textSearch",
+          "type": "string",
+          "location": "query",
+          "description": "Filter the result by the provided free text. If specified, only values that contain one of the provided values will be returned."
+        },
+        {
+          "name": "pageNumber",
+          "type": "int",
+          "location": "query",
+          "description": "Page number to retrieve. Default: 1. If the page has no items, the API returns 204 No Content."
+        },
+        {
+          "name": "pageSize",
+          "type": "int",
+          "location": "query",
+          "description": "Items per page. Default: 500. Maximum: 500."
+        },
+        {
+          "name": "sort",
+          "type": "array",
+          "location": "query",
+          "description": "List of all fields that can be used to sort the results. Possible values are: value:asc, value:desc. All other values will be silently ignored."
+        }
+      ]
+    },
+    {
+      "name": "booking_types-sources-get",
+      "description": "Returns a list of channels that could be used as a source to create bookings.",
+      "method": "GET",
+      "path": "/booking/v1/types/sources",
+      "params": []
+    }
+  ]
+}
