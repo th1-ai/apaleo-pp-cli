@@ -112,7 +112,7 @@ func newAuthLoginCmd(flags *rootFlags) *cobra.Command {
 				codeCh <- code
 			})
 
-			server := &http.Server{Handler: mux}
+			server := &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 			go server.Serve(listener)
 
 			var code string
